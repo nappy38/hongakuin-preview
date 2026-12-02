@@ -1379,6 +1379,13 @@ html.cv-off main>*,html.cv-off .sns,html.cv-off footer{content-visibility:visibl
 /* 横はみ出し防止（自動翻訳で文字が伸びても画面が縮まないように） */
 html,body{overflow-x:clip;}
 </style>
+<style>
+.m-mono{font-size:19px;letter-spacing:.04em;color:var(--gold-d);margin:10px 0 2px;line-height:1.7;}
+.ph-yoru .m-mono{color:#f1dfb4;}
+@media(min-width:900px){.m-mono{font-size:22px;}}
+@media(max-width:899px){.night .moment .m-after.m-yoko{width:88% !important;}.night .moment .m-after.m-yoko img{aspect-ratio:4/3 !important;}}
+@media(min-width:900px){.night .moment .m-after.m-yoko{grid-column:7/span 6 !important;}.night .moment.rev .m-after.m-yoko{grid-column:1/span 6 !important;}.night .moment .m-after.m-yoko img{aspect-ratio:4/3 !important;}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1460,6 +1467,7 @@ html,body{overflow-x:clip;}
         <div class="rv">
           <p class="m-time"><b>3:00 pm</b><small>Arrival</small></p>
           <h3 class="m-title">Through the gate</h3>
+          <p class="m-mono">The sounds of town fade.</p>
           <p class="m-text">Step through the gate and the sounds of town fall away. Settle into your room with a cup of green tea.</p>
         </div>
         <figure class="rv-img m-after"><img src="images/photos/sanmon-kuguru.webp" srcset="images/photos/sanmon-kuguru-960.webp 960w, images/photos/sanmon-kuguru.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Looking through the temple gate, its door marked with the temple crest, to the stone-paved grounds and lanterns" width="1600" height="1200" loading="lazy"></figure>
@@ -1469,6 +1477,7 @@ html,body{overflow-x:clip;}
         <div class="rv">
           <p class="m-time"><b>Late afternoon</b></p>
           <h3 class="m-title">Gaze at the garden</h3>
+          <p class="m-mono">Time slows down.</p>
           <p class="m-text">Five gardens surround the temple, including a rock garden by Shigemori Mirei, one of Japan's great 20th-century garden designers. Moss and stone change with every hour of light.</p>
         </div>
         <figure class="rv-img m-after m-big"><img src="images/photos/teien-niwa-yu.webp" srcset="images/photos/teien-niwa-yu-960.webp 960w, images/photos/teien-niwa-yu.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="The moss and rock garden by Shigemori Mirei, framed by the windows of a quiet room" width="1600" height="840" loading="lazy"></figure>
@@ -1478,6 +1487,7 @@ html,body{overflow-x:clip;}
         <div class="rv">
           <p class="m-time"><b>Anytime</b><small>during your stay</small></p>
           <h3 class="m-title">Copy a sutra</h3>
+          <p class="m-mono">Brush in hand, one character at a time.</p>
           <p class="m-text">Sutra copying now takes place in the quiet of your own room, not in the hall. Trace the Heart Sutra, one character at a time, over a model sheet — a quiet practice called <i>shakyō</i>. No experience needed: paper, brushes, brush pens, ink and inkstone are all provided. Just ask our staff (¥1,500).</p>
         </div>
       </article>
@@ -1494,16 +1504,18 @@ html,body{overflow-x:clip;}
         <div class="rv">
           <p class="m-time"><b>6:00 pm</b><small>Dinner</small></p>
           <h3 class="m-title">Shōjin ryōri</h3>
+          <p class="m-mono">Each tray, savored with care.</p>
           <p class="m-text">Kōyasan’s Buddhist vegetarian cuisine, made without meat or fish, served on traditional trays. Some evenings, dinner is laid out before gilded screen paintings.</p>
           <p class="m-note">Dinner is served to all guests together at 6:00 pm. We are unable to accommodate individual food allergies.</p>
         </div>
-        <figure class="rv-img m-after"><img src="images/photos/yuushoku-toko.webp" srcset="images/photos/yuushoku-toko-960.webp 960w, images/photos/yuushoku-toko.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Vermilion lacquered trays set before an alcove with a hanging scroll and gold walls" width="1600" height="1200" loading="lazy"></figure>
+        <figure class="rv-img m-after m-yoko"><img src="images/photos/yuushoku-zen.webp" srcset="images/photos/yuushoku-zen-960.webp 960w, images/photos/yuushoku-zen.webp 1477w" sizes="(max-width: 899px) 100vw, 60vw" alt="Shōjin ryōri on a vermilion tray: sesame tofu, tempura, simmered vegetables, rice and clear soup" width="1477" height="1108" loading="lazy"></figure>
       </article>
       <article class="moment rev">
         <figure class="rv-img"><img src="images/photos/daiyokujo-onna.webp" srcset="images/photos/daiyokujo-onna-960.webp 960w, images/photos/daiyokujo-onna.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="The large shared bath, with stone floor and a wide tub" width="1600" height="1200" loading="lazy"></figure>
         <div class="rv">
           <p class="m-time"><b>5:00–9:00 pm</b></p>
           <h3 class="m-title">The bath</h3>
+          <p class="m-mono">The day’s weariness melts away.</p>
           <p class="m-text">Unwind in the large or medium shared bath. Shampoo, towels, hair dryers and toothbrushes are all provided.</p>
         </div>
       </article>
@@ -1512,7 +1524,18 @@ html,body{overflow-x:clip;}
         <div class="rv">
           <p class="m-time"><b>Night</b></p>
           <h3 class="m-title">Mountain silence</h3>
+          <p class="m-mono">Then the sound disappears.</p>
           <p class="m-text">Night on Kōyasan is astonishingly quiet, lit only by lanterns — a lovely time for a gentle walk. There is no curfew (lights out at the temple is 9:00 pm); we will explain how to come and go at night when you check in.</p>
+        </div>
+      </article>
+
+      <article class="moment">
+        <figure class="rv-img"><img src="images/photos/nakaniwa-yoru.webp" srcset="images/photos/nakaniwa-yoru-960.webp 960w, images/photos/nakaniwa-yoru.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="The inner courtyard lit up at night, with autumn maples, a stone bridge and glowing trees" width="1600" height="1200" loading="lazy"></figure>
+        <div class="rv">
+          <p class="m-time"><b>Night</b><small>Courtyard</small></p>
+          <h3 class="m-title">The lantern-lit garden</h3>
+          <p class="m-mono">You’ll stop in the corridor.</p>
+          <p class="m-text">After dark, lights come on in the inner courtyard of the main building. In autumn the maples glow against the night, and the garden shows a face you won’t see by day. Pause for a moment on your way back to your room.</p>
         </div>
       </article>
       <article class="moment rev">
@@ -1520,9 +1543,10 @@ html,body{overflow-x:clip;}
         <div class="rv">
           <p class="m-time"><b>Night</b><small>Night walk</small></p>
           <h3 class="m-title">Walk the mountain by lantern light</h3>
+          <p class="m-mono">A different mountain from the one by day.</p>
           <p class="m-text">At Danjō Garan, the vermilion Konpon Daitō pagoda and the Chūmon gate glow against the night. Lights out at the temple is 9 pm — watch your step on the paths. And then there is Okunoin after dark: lantern light floating among the ancient cedars, a different place entirely from the one you see by day.</p>
         </div>
-        <figure class="rv-img m-after"><img src="images/photos/okunoin-yoru-yoko.webp" srcset="images/photos/okunoin-yoru-yoko-960.webp 960w, images/photos/okunoin-yoru-yoko.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Lanterns reflected on the wet stone path and bridge at Okunoin at night" width="1600" height="1067" loading="lazy"></figure>
+        <figure class="rv-img m-after m-big"><img src="images/photos/okunoin-yoru-yoko.webp" srcset="images/photos/okunoin-yoru-yoko-960.webp 960w, images/photos/okunoin-yoru-yoko.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Lanterns reflected on the wet stone path and bridge at Okunoin at night" width="1600" height="1067" loading="lazy"></figure>
       </article>
     </div>
   </div>
@@ -1537,13 +1561,15 @@ html,body{overflow-x:clip;}
         <div class="rv">
           <p class="m-time"><b>6:30 am</b><small>Morning service</small></p>
           <h3 class="m-title">Morning service</h3>
+          <p class="m-mono">The morning fills with chanting.</p>
           <p class="m-text">The vice head priest and the monks chant in the main hall. Sit with them and let the voices of a thousand-year tradition begin your day.</p>
           <p class="m-note">Every morning at 6:30 am · optional · about 45 minutes to an hour</p>
           <button type="button" class="okyo-q" data-a="okyoAsaA" aria-pressed="false"><span class="ln" aria-hidden="true"></span><span class="lb">Listen to the morning chant</span><small>Chanted by the vice head priest</small><span class="wv" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button>
           <audio id="okyoAsaA" preload="none" src="audio/asa-otsutome.m4a"></audio>
         </div>
       </article>
-      <article class="moment rev nofig">
+      <article class="moment rev">
+        <figure class="rv-img"><img src="images/photos/asa-hiroma.webp" srcset="images/photos/asa-hiroma-960.webp 960w, images/photos/asa-hiroma.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Vermilion trays and cushions laid out for breakfast in the great hall, before the enshrined Buddha" width="1600" height="1200" loading="lazy"></figure>
         <div class="rv">
           <p class="m-time"><b>7:20 am</b><small>approx.</small></p>
           <h3 class="m-title">Breakfast</h3>
