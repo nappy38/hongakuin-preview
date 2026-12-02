@@ -1417,6 +1417,7 @@ html.cv-off main>*,html.cv-off .sns,html.cv-off footer{content-visibility:visibl
 /* 横はみ出し防止（自動翻訳で文字が伸びても画面が縮まないように） */
 html,body{overflow-x:clip;}
 </style>
+<style>.mido figure.full img,.mido figure.w.full img{aspect-ratio:3/2;}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1602,22 +1603,27 @@ html,body{overflow-x:clip;}
         <div class="room-head rv">
           <span class="room-k">With private bath &amp; toilet</span>
           <h3 class="room-name">Wakasugi &amp; Karin</h3>
-          <p class="room-text">Tatami rooms in the main building, each with its own bath and toilet, overlooking the garden. Wakasugi is on the ground floor; Karin is upstairs.</p>
+          <p class="room-text">Tatami rooms in the main building, each with its own bath and toilet, looking out on the garden by Shigemori Mirei. Wakasugi is on the ground floor and easy to get around from; Karin is upstairs.</p>
           <p class="room-who">For couples and families who want privacy</p>
           <p class="mb-row"><button type="button" class="mb" data-mb="room2" aria-expanded="false">Room details<span aria-hidden="true">+</span></button></p>
-          <dl data-mg="room2" class="room-dl"><div><dt>Size</dt><dd>8 + 3 tatami mats</dd></div><div><dt>Guests</dt><dd>Up to 3</dd></div><div><dt>Bath &amp; toilet</dt><dd>In the room (shared baths also available)</dd></div><div><dt>View</dt><dd>The Shigemori Mirei garden</dd></div></dl>
+          <dl data-mg="room2" class="room-dl"><div><dt>Size</dt><dd>8 + 3 tatami mats</dd></div><div><dt>Guests</dt><dd>Up to 3</dd></div><div><dt>Bath &amp; toilet</dt><dd>In the room (shared baths also available)</dd></div><div><dt>View</dt><dd>The Shigemori Mirei garden</dd></div><div><dt>Floor</dt><dd>Wakasugi: ground floor / Karin: 2F</dd></div></dl>
           <a class="room-link" href="https://tabichat.com/engine/hotels/hongakuin" target="_blank" rel="noopener"><span class="ink">Check this room</span><span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
       <article class="room">
-        <div class="room-media"><figure class="room-fig rv-img"><img src="images/photos/kyakushitsu-niwa.webp" srcset="images/photos/kyakushitsu-niwa-960.webp 960w, images/photos/kyakushitsu-niwa.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="A tatami room in the Hokusuikan wing, with a stone lantern in the garden beyond the shoji" width="1600" height="1200" loading="lazy"></figure></div>
+        <div class="room-media">
+          <div class="pair rv-img">
+            <figure><img src="images/photos/hokusuikan-1f.webp" srcset="images/photos/hokusuikan-1f-960.webp 960w, images/photos/hokusuikan-1f.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="A ground-floor room in Hokusuikan, two futons laid out and an autumn garden beyond the window" width="1600" height="1200" loading="lazy"><figcaption>1F</figcaption></figure>
+            <figure data-mg="room3"><img src="images/photos/hokusuikan-2f.webp" srcset="images/photos/hokusuikan-2f-960.webp 960w, images/photos/hokusuikan-2f.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="An upstairs room in Hokusuikan with a low table, an alcove and a sitting area by the window" width="1600" height="1200" loading="lazy"><figcaption>2F</figcaption></figure>
+          </div>
+        </div>
         <div class="room-head rv">
           <span class="room-k">The new wing</span>
           <h3 class="room-name">Hokusuikan</h3>
-          <p class="room-text">Ten rooms on two floors, with views of the garden through every season. Shared baths only.</p>
+          <p class="room-text">Tatami rooms in the new wing — ten in all, over two floors. Ground-floor rooms face the garden; upstairs rooms look down over it. There is no bath or toilet in the room; guests use the shared baths.</p>
           <p class="room-who">For a first, easygoing temple stay</p>
           <p class="mb-row"><button type="button" class="mb" data-mb="room3" aria-expanded="false">Room details<span aria-hidden="true">+</span></button></p>
-          <dl data-mg="room3" class="room-dl"><div><dt>Size</dt><dd>10 tatami mats</dd></div><div><dt>Guests</dt><dd>Up to 4</dd></div><div><dt>Bath &amp; toilet</dt><dd>Shared</dd></div><div><dt>Facilities</dt><dd>TV, air conditioning</dd></div><div><dt>View</dt><dd>Seasonal garden</dd></div><div><dt>Rate</dt><dd>From ¥21,000 per person (2 guests)</dd></div></dl>
+          <dl data-mg="room3" class="room-dl"><div><dt>Size</dt><dd>10 tatami mats</dd></div><div><dt>Guests</dt><dd>Up to 4</dd></div><div><dt>Bath &amp; toilet</dt><dd>Shared</dd></div><div><dt>Facilities</dt><dd>TV, air conditioning</dd></div><div><dt>View</dt><dd>Ground floor: facing the garden / 2F: overlooking the garden</dd></div><div><dt>Rate</dt><dd>From ¥21,000 per person (2 guests)</dd></div></dl>
           <a class="room-link" href="https://tabichat.com/engine/hotels/hongakuin" target="_blank" rel="noopener"><span class="ink">Check this room</span><span class="arw" aria-hidden="true"></span></a>
         </div>
       </article>
@@ -1660,7 +1666,9 @@ html,body{overflow-x:clip;}
         <p class="tp-lead rv">Hongakuin is a <em>bekkaku honzan</em> — a special head temple — of Kōyasan Shingon Buddhism, founded in 1190.</p>
         <div class="tp-story rv">
           <p>Legend tells that Kōbō Daishi sensed six Jizō bodhisattvas appear on this very spot. Centuries later, the monk Gyōkū climbed the mountain at the request of the poet Matsuyoi no Kojijū. As he chanted here, Jizō appeared in a blaze of light and said: <q>Dwell in this place.</q></p>
+          <p>Matsuyoi no Kojijū was a court poet of the late Heian period, remembered for a poem about waiting through the night for a lover: the toll of the late-night bell, she wrote, is far harder to bear than the dawn birdsong that ends a meeting. The temple was founded at her wish, and its name, Hongakuin, comes from her Buddhist posthumous name.</p>
           <p>Over the centuries the temple has welcomed imperial princes, feudal lords and the great Kanō-school painter Kanō Tan'yū.</p>
+          <p>In October 2026, Hongakuin welcomed Myōjin, the guardian deities of Kōyasan. One of our monks serves as <em>ryūgi-sha</em>, the central role in the mountain's traditional doctrinal examination.</p>
         </div>
         <figure class="dl-fig rv" id="dalai">
           <img src="images/photos/dalailama-kinen.webp" alt="A framed photograph commemorating the stay of His Holiness the 14th Dalai Lama at Hongakuin, displayed in the temple" width="1000" height="1000" loading="lazy">
@@ -1668,7 +1676,7 @@ html,body{overflow-x:clip;}
         </figure>
       </div>
       <div class="mido">
-        <figure class="w rv-img"><img src="images/photos/tenjoue.webp" srcset="images/photos/tenjoue-960.webp 960w, images/photos/tenjoue.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Painted ceiling panels in the main hall" width="1600" height="1067" loading="lazy" style="object-position:center 15%"><figcaption class="rv"><b>Painted ceiling</b><span>Richly colored panels in the main hall, still vivid some 250 years after they were painted.</span></figcaption></figure>
+        <figure class="w full rv-img"><img src="images/photos/tenjoue.webp" srcset="images/photos/tenjoue-960.webp 960w, images/photos/tenjoue.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Painted ceiling panels in the main hall" width="1600" height="1067" loading="lazy"><figcaption class="rv"><b>Painted ceiling</b><span>Richly colored panels in the main hall, still vivid some 250 years after they were painted.</span></figcaption></figure>
         <figure class="rv-img"><img src="images/photos/fusuma-kanoha.webp" srcset="images/photos/fusuma-kanoha-960.webp 960w, images/photos/fusuma-kanoha.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Gold-leaf sliding-door paintings by Kanō-school artists" width="1600" height="1200" loading="lazy"><figcaption class="rv"><b>Kanō-school screens</b><span>Sliding-door paintings by artists of the Kanō school, official painters to the shoguns.</span></figcaption></figure>
         <figure data-mg="temple" class="rv-img"><img src="images/photos/koi-niwa-2.webp" srcset="images/photos/koi-niwa-2-960.webp 960w, images/photos/koi-niwa-2.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="A pond garden with koi and a stone bridge" width="1600" height="1200" loading="lazy"><figcaption class="rv"><b>Pond garden</b><span>Water, birdsong and koi — one of the temple's five gardens.</span></figcaption></figure>
         <figure data-mg="temple" class="rv-img"><img src="images/photos/odaki-jizo.webp" srcset="images/photos/odaki-jizo-960.webp 960w, images/photos/odaki-jizo.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="A small stone Jizō in a red knitted cap and bib, seated on a red cushion" width="1600" height="1538" loading="lazy" style="object-position:center 12%"><figcaption class="rv"><b>The lifting Jizō</b><span>Lift this small stone Jizō, cushion and all. Make a wish, then lift again — if it feels lighter the second time, the wish is said to come true.</span></figcaption></figure>
