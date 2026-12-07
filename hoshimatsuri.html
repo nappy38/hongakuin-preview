@@ -109,13 +109,13 @@
 :root{
   --night:#05060f; --night-2:#0a0d22; --indigo:#141a3c;
   --gold:#d4b47a; --gold-2:#f1dcae; --gold-d:#8f7442;
-  --star:#f4f1ff; --mist:rgba(220,214,255,.62); --line:rgba(212,180,122,.28);
+  --star:#f4f1ff; --mist:rgba(228,224,255,.84); --line:rgba(212,180,122,.28);
   --ember:#e08a4a;
   --mincho:"Shippori Mincho B1","Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--night);color:var(--star);font-family:var(--mincho);font-size:16px;line-height:2.1;letter-spacing:.06em;
+body{background:var(--night);color:var(--star);font-family:var(--mincho);font-size:16.5px;line-height:2.1;letter-spacing:.06em;
   font-feature-settings:"palt";overflow-x:hidden;word-break:auto-phrase;line-break:strict}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -180,10 +180,10 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .ch{position:relative;padding:clamp(90px,14vw,170px) clamp(22px,6vw,60px)}
 .wrap{max-width:1080px;margin:0 auto}
 .ch-h{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:clamp(44px,7vw,80px);text-align:center}
-.ch-h .k{font-size:12px;letter-spacing:.5em;color:var(--gold);margin-right:-.5em;display:flex;align-items:center;gap:14px}
+.ch-h .k{font-size:13.5px;letter-spacing:.5em;color:var(--gold);margin-right:-.5em;display:flex;align-items:center;gap:14px}
 .ch-h .k::before,.ch-h .k::after{content:"✦";font-size:8px;opacity:.7}
 .ch-h h2{font-weight:500;font-size:clamp(28px,4.2vw,40px);letter-spacing:.22em;margin-right:-.22em;line-height:1.5}
-.lead{max-width:640px;margin:0 auto;text-align:center;color:rgba(244,241,255,.86);font-size:clamp(15px,1.7vw,17px);line-height:2.3}
+.lead{max-width:640px;margin:0 auto;text-align:center;color:rgba(248,246,255,.95);font-size:clamp(16px,1.7vw,17.5px);line-height:2.3}
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}
@@ -195,8 +195,8 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .jo p.body{margin-top:44px}
 .facts{margin:64px auto 0;max-width:880px;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .facts div{padding:26px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
-.facts dt{font-size:11.5px;letter-spacing:.4em;color:var(--gold);margin-bottom:8px}
-.facts dd{font-size:15px;line-height:1.8}
+.facts dt{font-size:13px;letter-spacing:.4em;color:var(--gold);margin-bottom:8px}
+.facts dd{font-size:16.5px;line-height:1.8}
 @media(min-width:800px){.facts{grid-template-columns:repeat(4,1fr)}}
 
 /* 星まつりとは */
@@ -205,9 +205,9 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.92);transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
 .photo.in img{transform:scale(1)}
 .photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 80px 20px var(--night);pointer-events:none}
-.photo figcaption{position:absolute;left:18px;bottom:14px;font-size:12px;letter-spacing:.24em;color:var(--mist);z-index:1}
+.photo figcaption{position:absolute;left:18px;bottom:14px;font-size:13.5px;letter-spacing:.24em;color:var(--mist);z-index:1}
 .about .txt p+p{margin-top:1.4em}
-.about .txt p{color:rgba(244,241,255,.86)}
+.about .txt p{color:rgba(248,246,255,.95)}
 .about .txt em{font-style:normal;color:var(--gold-2)}
 @media(min-width:900px){.about{grid-template-columns:1.1fr 1fr}.about .photo{aspect-ratio:4/5}}
 
@@ -216,11 +216,11 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .finder{display:grid;gap:44px;align-items:center;margin-top:20px}
 @media(min-width:900px){.finder{grid-template-columns:1fr 1.05fr}}
 .ask{border:1px solid var(--line);padding:clamp(26px,4vw,44px);background:rgba(10,13,34,.55);backdrop-filter:blur(4px)}
-.ask .q{font-size:13px;letter-spacing:.32em;color:var(--gold);margin-bottom:18px}
+.ask .q{font-size:14px;letter-spacing:.32em;color:var(--gold);margin-bottom:18px}
 .ask select{width:100%;padding:14px 44px 14px 16px;background:rgba(5,6,15,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d4b47a' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 16px center;
   border:1px solid rgba(212,180,122,.55);border-radius:0;appearance:none;-webkit-appearance:none;font-size:17px;letter-spacing:.08em;cursor:pointer}
 .ask select option{background:#0a0d22}
-.ask label{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.8;cursor:pointer;color:var(--mist)}
+.ask label{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.8;cursor:pointer;color:var(--mist)}
 .ask input{width:18px;height:18px;margin-top:4px;accent-color:var(--gold);flex:none}
 .ask .sex{display:flex;gap:0;margin-top:14px;border:1px solid rgba(212,180,122,.55)}
 .ask .sex label{flex:1;margin:0;justify-content:center;align-items:center;padding:11px 0;font-size:15px;letter-spacing:.3em;color:var(--mist);transition:background .4s,color .4s}
@@ -229,16 +229,16 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .ask .sex label:has(input:checked){background:rgba(212,180,122,.18);color:var(--gold-2)}
 .ask .sex label:has(input:focus-visible){outline:1.5px solid var(--gold-2);outline-offset:-3px}
 .ans{margin-top:30px;min-height:170px;border-top:1px solid var(--line);padding-top:26px}
-.ans .wait{color:var(--mist);font-size:14px}
-.ans .you{font-size:12px;letter-spacing:.4em;color:var(--gold)}
+.ans .wait{color:var(--mist);font-size:15px}
+.ans .you{font-size:13.5px;letter-spacing:.4em;color:var(--gold)}
 .ans .name{font-size:clamp(36px,5vw,46px);letter-spacing:.24em;line-height:1.4;margin-top:6px;
   background:linear-gradient(180deg,#fff,var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ans .yomi{font-size:13px;letter-spacing:.3em;color:var(--mist)}
-.ans .msg{margin-top:14px;font-size:14.5px;line-height:2;color:rgba(244,241,255,.86)}
+.ans .yomi{font-size:14px;letter-spacing:.3em;color:var(--mist)}
+.ans .msg{margin-top:14px;font-size:16px;line-height:2;color:rgba(248,246,255,.95)}
 .ans .go{display:inline-flex;margin-top:20px}
 .ans.pop .name{animation:namePop 1.4s cubic-bezier(.2,.7,.2,1)}
 @keyframes namePop{0%{opacity:0;letter-spacing:.6em;filter:blur(6px)}100%{opacity:1;letter-spacing:.24em;filter:none}}
-.note{margin-top:22px;font-size:12.5px;line-height:1.9;color:var(--mist)}
+.note{margin-top:22px;font-size:14px;line-height:1.9;color:var(--mist)}
 .map{position:relative}
 .map svg{width:100%;height:auto;overflow:visible}
 .map .ln{fill:none;stroke:rgba(212,180,122,.4);stroke-width:.8}
@@ -258,7 +258,7 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .seven li small{display:block;font-size:11px;color:var(--mist);letter-spacing:.12em}
 .seven li span{display:block;margin-top:8px;font-size:12.5px;color:var(--gold);letter-spacing:.1em}
 .seven li.hit{background:rgba(212,180,122,.16)}
-.toshi{margin:40px auto 0;max-width:680px;font-size:14px;color:var(--mist);text-align:center}
+.toshi{margin:40px auto 0;max-width:680px;font-size:15.5px;color:var(--mist);text-align:center}
 
 /* あたり星（九曜）の輪 */
 .ring svg{width:100%;height:auto;overflow:visible}
@@ -266,44 +266,44 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .ring .orbit2{fill:none;stroke:rgba(212,180,122,.12);stroke-width:.6;stroke-dasharray:2 6}
 .ring .q circle.glow{fill:url(#starGlow2);opacity:.4;transition:opacity .8s}
 .ring .q circle.core{fill:#fff;transition:r .8s}
-.ring .q text{fill:rgba(244,241,255,.62);font-size:15px;letter-spacing:.14em;text-anchor:middle;transition:fill .8s,opacity .8s}
+.ring .q text{fill:rgba(244,241,255,.8);font-size:15px;letter-spacing:.14em;text-anchor:middle;transition:fill .8s,opacity .8s}
 .ring .q text.kk{font-size:11px;fill:var(--gold);letter-spacing:.2em}
 .ring .q.hit circle.glow{opacity:1;r:40px}
 .ring .q.hit circle.core{r:4.6px}
 .ring .q.hit text{fill:var(--gold-2)}
-.ring .q.dim{opacity:.3;transition:opacity .8s}
+.ring .q.dim{opacity:.45;transition:opacity .8s}
 .ring .q .ring2{fill:none;stroke:var(--gold-2);stroke-width:.8;opacity:0}
 .ring .q.hit .ring2{animation:ring 2.8s ease-out infinite}
 .ring .hub{font-size:13px;fill:var(--mist);letter-spacing:.3em;text-anchor:middle}
 .ring .hub.big{font-size:22px;fill:var(--gold-2);letter-spacing:.2em}
 .ans .kichi{display:inline-block;margin-left:14px;padding:2px 12px;font-size:14px;letter-spacing:.2em;border:1px solid var(--gold);color:var(--gold-2);vertical-align:middle;-webkit-text-fill-color:var(--gold-2)}
 .ans .kichi.kyo{border-color:#9aa3d8;color:#c9cff5;-webkit-text-fill-color:#c9cff5}
-.ans .oshie{margin-top:14px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(212,180,122,.06);font-size:14.5px;line-height:2}
-.ans .oshie small{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:4px}
-.ans .honmyo{margin-top:12px;font-size:13px;color:var(--mist)}
+.ans .oshie{margin-top:14px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(212,180,122,.06);font-size:16px;line-height:2}
+.ans .oshie small{display:block;font-size:12.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:4px}
+.ans .honmyo{margin-top:12px;font-size:14.5px;color:var(--mist)}
 .hayami{margin:64px auto 0;max-width:880px;border:1px solid var(--line)}
 .hayami summary{list-style:none;cursor:pointer;padding:20px 24px;text-align:center;letter-spacing:.24em;color:var(--gold-2)}
 .hayami summary::-webkit-details-marker{display:none}
 .hayami summary::after{content:"＋";margin-left:12px;color:var(--gold)}
 .hayami[open] summary::after{content:"－"}
-.hayami table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.8}
+.hayami table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.8}
 .hayami th,.hayami td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 .hayami th{white-space:nowrap;font-weight:500;letter-spacing:.12em}
-.hayami th small{display:block;font-size:11px;color:var(--gold);letter-spacing:.2em}
-.hayami td.age{color:var(--mist);font-size:12.5px}
-.hayami caption{caption-side:bottom;padding:14px;font-size:12px;color:var(--mist);text-align:left}
+.hayami th small{display:block;font-size:12.5px;color:var(--gold);letter-spacing:.2em}
+.hayami td.age{color:var(--mist);font-size:14px}
+.hayami caption{caption-side:bottom;padding:14px;font-size:13.5px;color:var(--mist);text-align:left}
 @media(max-width:640px){.hayami table,.hayami tbody,.hayami tr,.hayami th,.hayami td{display:block}.hayami td{border-top:0;padding-top:0}}
 .kotoba{max-width:720px;margin:0 auto;padding:clamp(30px,5vw,56px);border:1px solid var(--line);background:rgba(10,13,34,.5);position:relative}
 .kotoba::before{content:"本覚院の星祭のお勧め";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--night);padding:0 16px;font-size:12px;line-height:1.6;letter-spacing:.3em;white-space:nowrap;color:var(--gold)}
 @media(max-width:520px){.kotoba{padding:36px 22px 30px}.kotoba::before{letter-spacing:.16em;padding:0 10px}}
-.kotoba p{font-size:clamp(15px,1.7vw,16.5px);line-height:2.3;color:rgba(244,241,255,.9)}
+.kotoba p{font-size:clamp(15px,1.7vw,16.5px);line-height:2.3;color:rgba(248,246,255,.96)}
 .kotoba p+p{margin-top:1.2em}
 .price{width:100%;border-collapse:collapse;margin-top:30px}
 .price th,.price td{padding:13px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400;font-size:15px;letter-spacing:.1em}
 .price td{text-align:right;color:var(--gold-2);white-space:nowrap}
-.price caption{caption-side:top;text-align:left;font-size:12px;letter-spacing:.3em;color:var(--gold);padding-bottom:8px}
+.price caption{caption-side:top;text-align:left;font-size:13.5px;letter-spacing:.3em;color:var(--gold);padding-bottom:8px}
 .price tr.mi th::after{content:"身代守つき";margin-left:10px;font-size:10.5px;padding:1px 6px;border:1px solid var(--gold-d);color:var(--gold);letter-spacing:.08em;vertical-align:2px}
-.migawari{margin-top:16px;font-size:13.5px;color:var(--mist);line-height:1.9}
+.migawari{margin-top:16px;font-size:15px;color:var(--mist);line-height:1.9}
 
 .kigen{margin-top:26px;font-size:clamp(15px,1.8vw,17px);letter-spacing:.12em;color:var(--gold-2)}
 .kigen b{font-weight:500;font-size:1.25em;border-bottom:1px solid var(--gold)}
@@ -313,7 +313,7 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .iriguchi a:hover{background:rgba(212,180,122,.14);border-color:var(--gold-2)}
 .iriguchi i{font-style:normal;font-size:13px;color:var(--gold);width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--gold-d);border-radius:50%}
 .iriguchi b{font-weight:500;font-size:17px;letter-spacing:.14em;display:block}
-.iriguchi span{grid-column:2;font-size:12.5px;color:var(--mist);letter-spacing:.1em;line-height:1.5}
+.iriguchi span{grid-column:2;font-size:14px;color:var(--mist);letter-spacing:.1em;line-height:1.5}
 .iriguchi a{grid-template-rows:auto auto}
 .iriguchi i{grid-row:1 / span 2}
 .iriguchi a::after{grid-row:1 / span 2;grid-column:3}
@@ -332,12 +332,12 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .wish li{padding:8px 18px;border:1px solid rgba(212,180,122,.5);font-size:15px;letter-spacing:.2em;color:var(--gold-2);
   box-shadow:0 0 0 rgba(241,220,174,0);transition:box-shadow 1.2s}
 .wish.in li{box-shadow:0 0 22px rgba(241,220,174,.12)}
-.kigan .txt p{color:rgba(244,241,255,.86)}
+.kigan .txt p{color:rgba(248,246,255,.95)}
 .ofuda{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
 .ofuda h3{font-weight:500;font-size:18px;letter-spacing:.2em;color:var(--gold-2);margin-bottom:8px}
 
 /* 要確認（住職に確認するまでの仮置き） */
-.tbd{margin-top:40px;padding:20px 22px;border:1.5px dashed var(--ember);background:rgba(224,138,74,.08);font-size:14px;line-height:1.9;color:#f3d8c4}
+.tbd{margin-top:40px;padding:20px 22px;border:1.5px dashed var(--ember);background:rgba(224,138,74,.08);font-size:15px;line-height:1.9;color:#f3d8c4}
 .tbd b{display:block;font-weight:500;letter-spacing:.3em;color:var(--ember);margin-bottom:6px}
 .tbd li{list-style:disc;margin-left:1.2em}
 
@@ -349,20 +349,20 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .road li:last-child{padding-bottom:0}
 .road li::before{content:"";position:absolute;left:-42px;top:9px;width:11px;height:11px;transform:rotate(45deg);background:var(--night);border:1px solid var(--gold-d);transition:all .8s}
 .road li.lit::before{background:var(--gold-2);border-color:var(--gold-2);box-shadow:0 0 16px 3px rgba(241,220,174,.6)}
-.road .n{font-size:12px;letter-spacing:.4em;color:var(--gold)}
+.road .n{font-size:13.5px;letter-spacing:.4em;color:var(--gold)}
 .road h3{font-weight:500;font-size:clamp(18px,2.2vw,21px);letter-spacing:.14em;line-height:1.6}
-.road p{font-size:14.5px;color:var(--mist);margin-top:4px}
+.road p{font-size:16px;line-height:2;color:var(--mist);margin-top:4px}
 .road a{color:var(--gold-2);border-bottom:1px solid var(--gold-d)}
 
 /* ご質問 */
 .faq{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font-size:16px;letter-spacing:.1em;line-height:1.8}
+.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font-size:17px;letter-spacing:.1em;line-height:1.8}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before{content:"問";color:var(--gold);margin-right:16px}
 .faq summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:translateY(-70%) rotate(45deg);transition:transform .4s}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-.faq .a{padding:0 0 26px 34px;color:rgba(244,241,255,.82);font-size:15px}
+.faq .a{padding:0 0 26px 34px;color:rgba(248,246,255,.93);font-size:16px}
 
 /* 結び */
 .musubi{position:relative;min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 22px}
@@ -381,9 +381,9 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .btn:hover small{color:var(--night)}
 .btn.sm{padding:14px 30px}.btn.sm b{font-size:18px;letter-spacing:.16em}
 .musubi .btn{margin-top:46px}
-.hours{margin-top:16px;font-size:13px;color:var(--mist);letter-spacing:.16em}
+.hours{margin-top:16px;font-size:14.5px;color:var(--mist);letter-spacing:.16em}
 
-footer{padding:60px 20px 110px;text-align:center;border-top:1px solid var(--line);background:var(--night);font-size:13px;color:var(--mist);line-height:2}
+footer{padding:60px 20px 110px;text-align:center;border-top:1px solid var(--line);background:var(--night);font-size:14.5px;color:var(--mist);line-height:2}
 footer img{width:32px;margin:0 auto 14px;opacity:.85}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin:18px 0}
 footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color:var(--gold)}
