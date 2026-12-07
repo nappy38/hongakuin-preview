@@ -305,6 +305,26 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .price tr.mi th::after{content:"身代守つき";margin-left:10px;font-size:10.5px;padding:1px 6px;border:1px solid var(--gold-d);color:var(--gold);letter-spacing:.08em;vertical-align:2px}
 .migawari{margin-top:16px;font-size:13.5px;color:var(--mist);line-height:1.9}
 
+.kigen{margin-top:26px;font-size:clamp(15px,1.8vw,17px);letter-spacing:.12em;color:var(--gold-2)}
+.kigen b{font-weight:500;font-size:1.25em;border-bottom:1px solid var(--gold)}
+.iriguchi{margin:40px auto 0;max-width:880px;display:grid;grid-template-columns:1fr;gap:12px}
+.iriguchi a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 22px;border:1px solid rgba(212,180,122,.55);background:rgba(10,13,34,.55);text-align:left;transition:background .4s,border-color .4s}
+.iriguchi a::after{content:"↓";color:var(--gold)}
+.iriguchi a:hover{background:rgba(212,180,122,.14);border-color:var(--gold-2)}
+.iriguchi i{font-style:normal;font-size:13px;color:var(--gold);width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--gold-d);border-radius:50%}
+.iriguchi b{font-weight:500;font-size:17px;letter-spacing:.14em;display:block}
+.iriguchi span{grid-column:2;font-size:12.5px;color:var(--mist);letter-spacing:.1em;line-height:1.5}
+.iriguchi a{grid-template-rows:auto auto}
+.iriguchi i{grid-row:1 / span 2}
+.iriguchi a::after{grid-row:1 / span 2;grid-column:3}
+@media(min-width:800px){.iriguchi{grid-template-columns:repeat(3,1fr)}}
+.ryo{max-width:640px;margin:clamp(60px,9vw,100px) auto 0}
+.ryo-h{font-weight:500;font-size:clamp(20px,2.6vw,24px);letter-spacing:.2em;text-align:center;color:var(--gold-2)}
+.ryo .price{margin-top:24px}
+.ryo .price th,.ryo .price td{font-size:16px;padding:15px 6px}
+.ryo .price td{font-size:17px}
+@media(max-width:520px){.ryo .price th,.ryo .price td{font-size:15px;letter-spacing:.06em}.price tr.mi th::after{display:table;margin:4px 0 0}}
+
 /* ご祈祷 */
 .kigan .grid{display:grid;gap:clamp(36px,6vw,72px);align-items:center}
 @media(min-width:900px){.kigan .grid{grid-template-columns:1fr 1.15fr}.kigan .photo{aspect-ratio:1/1}}
@@ -415,13 +435,19 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
 <section class="ch jo" aria-label="星まつりのご案内">
   <div class="wrap">
     <p class="poem rv"><span>人は、星のもとに生まれる。</span><span>一年が改まる節分の夜、</span><span>あなたのあたり星をおまつりします。</span></p>
-    <p class="lead body rv d1">星まつりは、2月3日の節分に、生命あるすべての者の災厄をしりぞけ、幸福を祈る祈祷祭です。弘法大師空海さまは、いまも「生きとしいけるものの幸せ」を願っておられます。新しい一年の無事、攘災招福、無病息災、商売繁昌を願い、ご祈祷なさってみませんか。</p>
+    <p class="lead body rv d1">本覚院では、新しい一年の無事とお幸せを願い、2月の節分に「星まつり」のご祈祷をいたしております。お一人おひとりのその年の星（あたり星）をおまつりし、ご祈祷ののち、御守札をお送りいたします。</p>
+    <p class="kigen rv d1">お申込み期間は、<b>1月末まで</b>となっております。</p>
     <dl class="facts rv d2">
       <div><dt>日にち</dt><dd>毎年2月3日<br>節分</dd></div>
       <div><dt>ご祈祷</dt><dd>星供護摩祈祷<br>本堂でのおつとめ</dd></div>
       <div><dt>お申し込み</dt><dd>1月末まで<br>遠方の方も可</dd></div>
       <div><dt>御守札</dt><dd>ご祈祷のあと<br>ご自宅へお送りします</dd></div>
     </dl>
+    <nav class="iriguchi rv d3" aria-label="このページの内容">
+      <a href="#hoshi"><i>一</i><b>あなたの星</b><span>生まれ年でしらべる</span></a>
+      <a href="#ryo"><i>二</i><b>ご祈祷料</b><span>1,000円から</span></a>
+      <a href="#moushikomi"><i>三</i><b>お申し込み方法</b><span>1月末まで</span></a>
+    </nav>
   </div>
 </section>
 
@@ -481,13 +507,22 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
 <!-- ご祈祷 -->
 <section class="ch kigan" id="kigan" aria-labelledby="h-kigan">
   <div class="wrap">
-    <div class="ch-h rv"><span class="k">三</span><h2 id="h-kigan">ご祈祷</h2></div>
+    <div class="ch-h rv"><span class="k">三</span><h2 id="h-kigan">ご祈祷とご祈祷料</h2></div>
     <div class="grid">
       <figure class="photo rv"><img src="images/photos/hoshi-matsuri.webp" alt="灯明に照らされた夜の本堂で、星まつりのご祈祷をおつとめする本覚院の僧侶" width="1280" height="1243" loading="lazy"><figcaption>本堂でのおつとめ</figcaption></figure>
       <div class="txt rv d1">
         <p>節分の日、護摩堂にて星供護摩祈祷を修し、本堂でもおつとめをいたします。お申し込みいただいた皆さまお一人おひとりの、この一年のご多幸を心よりお祈りいたします。</p>
         <ul class="wish rv d2"><li>無病息災</li><li>心願成就</li><li>交通安全</li><li>攘災招福</li><li>商売繁昌</li></ul>
-        <table class="price">
+        <div class="ofuda">
+          <h3>御守札・身代守</h3>
+          <p>節分にご祈祷ののち、お一人ごとに御守札をお送りいたします。</p>
+          <p class="migawari">別護摩供祈祷（5,000円）以上をお申し込みの方には、御守札のほかに、金襴の御守袋に入った「弘法大師身代守（みがわりまもり）」をお授けいたします。</p>
+        </div>
+      </div>
+    </div>
+    <div class="ryo rv" id="ryo">
+      <h3 class="ryo-h">ご祈祷の種類とご祈祷料</h3>
+      <table class="price">
           <caption>御祈祷料（お一人につき）</caption>
           <tr><th>普通祈祷</th><td>1,000円以上</td></tr>
           <tr><th>別祈祷</th><td>2,000円以上</td></tr>
@@ -497,13 +532,8 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
           <tr class="mi"><th>特別大護摩供祈祷</th><td>20,000円以上</td></tr>
           <tr><th>交通安全祈祷</th><td>3,000円以上</td></tr>
         </table>
-        <div class="ofuda">
-          <h3>御守札・身代守</h3>
-          <p>節分にご祈祷ののち、お一人ごとに御守札をお送りいたします。</p>
-          <p class="migawari">別護摩供祈祷（5,000円）以上をお申し込みの方には、御守札のほかに、金襴の御守袋に入った「弘法大師身代守（みがわりまもり）」をお授けいたします。</p>
-        </div>
-        <div class="tbd"><b>要確認</b>料金は本覚院の案内書のとおりです。今年もこの金額でよいか、住職に確認してください。</div>
-      </div>
+      <p class="migawari">※ 5,000円以上（「身代守つき」の印）のご祈祷には、御守札のほかに弘法大師身代守をお授けします。<br>※ ご家族・お知り合いの分は、お一人ずつお申し込みください。</p>
+      <div class="tbd"><b>要確認</b>料金は本覚院の案内書のとおりです。今年もこの金額でよいか、住職に確認してください。</div>
     </div>
   </div>
 </section>
