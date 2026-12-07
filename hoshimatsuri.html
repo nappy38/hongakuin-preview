@@ -67,7 +67,15 @@
       "name": "申し込みの締め切りはいつですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "お申込み期間は、1月末までとなっております。ご祈祷を受ける方の姓名とあけての年齢（数え年）を祈念簿にご記入のうえ、お送りください。"
+        "text": "お申込み期間は、1月末までとなっております。メールかお電話でお申し込みください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "メールで申し込めますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "お申し込みいただけます。このページの「メールで申し込む」から、見本どおりにお申込者と、ご祈祷を受ける方お一人ずつの姓名・数え年・性別・ご祈祷の種類をお書きのうえお送りください。本覚院から振替用紙をお送りします。"
       }
     },
     {
@@ -75,7 +83,7 @@
       "name": "遠方に住んでいても申し込めますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "お申し込みいただけます。祈念簿と祈祷料（同封の振替用紙）をお送りいただければ、節分にご祈祷ののち、御守札をお送りいたします。"
+        "text": "お申し込みいただけます。メールかお電話でお申し込みいただき、祈祷料を振替用紙でお納めいただければ、節分にご祈祷ののち、御守札をお送りいたします。"
       }
     },
     {
@@ -354,6 +362,19 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .road p{font-size:16px;line-height:2;color:var(--mist);margin-top:4px}
 .road a{color:var(--gold-2);border-bottom:1px solid var(--gold-d)}
 
+.hoho{max-width:620px;margin:0 auto 64px;display:grid;gap:14px}
+.hoho a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:22px 20px;border:1px solid var(--gold);text-align:center;transition:background .4s,box-shadow .4s}
+.hoho a:hover{background:rgba(212,180,122,.14);box-shadow:0 0 30px rgba(241,220,174,.18)}
+.hoho small{font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.hoho b{font-weight:500;font-size:clamp(21px,3vw,25px);letter-spacing:.16em;color:var(--gold-2)}
+.hoho span{font-size:14px;color:var(--mist);letter-spacing:.06em}
+.hoho em{font-style:normal;font-size:14px;color:var(--star);letter-spacing:.04em;margin-top:4px;word-break:break-all}
+.hoho-m{background:linear-gradient(180deg,rgba(241,220,174,.14),rgba(212,180,122,.04))}
+.hoho-t{border-color:rgba(212,180,122,.5)!important}
+.musubi-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:46px}
+.musubi-btns .btn{margin:0}
+@media(max-width:520px){.musubi-btns .btn{width:100%;padding:18px 20px}}
+
 /* ご質問 */
 .faq{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -392,7 +413,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
 /* スマホ下の申し込みボタン */
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .dock.on{transform:none}
-.dock a{flex:1;text-align:center;padding:15px;background:rgba(10,13,34,.9);backdrop-filter:blur(8px);border:1px solid var(--gold);color:var(--gold-2);letter-spacing:.2em;font-size:15px}
+.dock{gap:8px}.dock a:last-child{flex:0 0 32%}.dock a{flex:1;text-align:center;padding:15px;background:rgba(10,13,34,.9);backdrop-filter:blur(8px);border:1px solid var(--gold);color:var(--gold-2);letter-spacing:.2em;font-size:15px}
 @media(min-width:900px){.dock{display:none}}
 
 @media(prefers-reduced-motion:reduce){
@@ -440,7 +461,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
     <dl class="facts rv d2">
       <div><dt>日にち</dt><dd>毎年2月3日<br>節分</dd></div>
       <div><dt>ご祈祷</dt><dd>星供護摩祈祷<br>本堂でのおつとめ</dd></div>
-      <div><dt>お申し込み</dt><dd>1月末まで<br>遠方の方も可</dd></div>
+      <div><dt>お申し込み</dt><dd>メール・お電話で<br>1月末まで</dd></div>
       <div><dt>御守札</dt><dd>ご祈祷のあと<br>ご自宅へお送りします</dd></div>
     </dl>
     <nav class="iriguchi rv d3" aria-label="このページの内容">
@@ -542,16 +563,20 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
 <section class="ch" id="moushikomi" aria-labelledby="h-mo">
   <div class="wrap">
     <div class="ch-h rv"><span class="k">四</span><h2 id="h-mo">お申し込み</h2></div>
-    <p class="lead rv" style="margin-bottom:64px">星まつりのご祈祷は、事前のお申し込みが必要です。<br><b style="font-weight:500;color:var(--gold-2)">お申込み期間は、1月末までとなっております。</b><br>ご自身だけでなく、ご家族の皆さまの分もお申し込みいただけます。</p>
+    <p class="lead rv" style="margin-bottom:44px">星まつりのご祈祷は、事前のお申し込みが必要です。<br><b style="font-weight:500;color:var(--gold-2)">お申込み期間は、1月末までとなっております。</b><br>ご自身だけでなく、ご家族の皆さまの分もお申し込みいただけます。</p>
+    <div class="hoho rv">
+      <a class="hoho-m js-mail" href="#moushikomi"><small>おすすめ</small><b>メールで申し込む</b><span>書く欄の見本が入ったメールが開きます</span><em class="js-addr"></em></a>
+      <a class="hoho-t" href="tel:0736562711"><small>お電話で</small><b>0736-56-2711</b><span>受付 9:00〜17:00　申込書をお送りします</span></a>
+    </div>
     <ol class="road" id="road">
       <span class="fill" aria-hidden="true"></span>
-      <li><p class="n">一</p><h3>お電話でご連絡</h3><p>本覚院（<a href="tel:0736562711">0736-56-2711</a>）へお電話ください。受付は9:00〜17:00です。申込書（祈念簿）と振替用紙をお送りします。</p></li>
-      <li><p class="n">二</p><h3>祈念簿にご記入</h3><p>ご祈祷を受ける方お一人ずつの姓名と、あけての年齢（数え年）をご記入ください。ご家族・お知り合いの分もごいっしょにどうぞ。</p></li>
-      <li><p class="n">三</p><h3>1月末までにお送りください</h3><p>祈念簿をお送りいただき、祈祷料は同封の振替用紙でお納めください。申込の控えは、お手元にとっておいてください。</p></li>
+      <li><p class="n">一</p><h3>メールかお電話でお申し込み</h3><p>メールの方は、上のボタンから開くメールの見本どおりに、お申込者と、ご祈祷を受ける方お一人ずつの姓名・数え年・性別・ご祈祷の種類をお書きください。お電話の方には、申込書（祈念簿）をお送りします。</p></li>
+      <li><p class="n">二</p><h3>振替用紙が届きます</h3><p>本覚院から、祈祷料をお納めいただく振替用紙をお送りします（お電話の方は申込書といっしょに）。</p></li>
+      <li><p class="n">三</p><h3>1月末までにお納めください</h3><p>祈祷料を振替用紙でお納めください。お電話の方は、ご記入の申込書もご返送ください。申込の控えは、お手元にとっておいてください。</p></li>
       <li><p class="n">四</p><h3>節分　ご祈祷</h3><p>二月の節分に、お一人おひとりのあたり星をおまつりし、ご祈祷いたします。</p></li>
       <li><p class="n">五</p><h3>御守札が届きます</h3><p>ご祈祷ののち、御守札をお送りいたします。</p></li>
     </ol>
-    <div class="tbd" style="max-width:620px;margin-left:auto;margin-right:auto"><b>要確認</b>住職に確認して載せます<ul><li>電話のほかに、FAX・Webフォームでも受け付けるか</li><li>節分当日にお参り（参列）できるか、その時間</li><li>申込書をいつごろから送れるか（受付開始の時期）</li><li>あたり星は男女で分けているか（案内書の表は1枚で、男性の並びと同じ）。分けているなら、女性の並びが「計都・火・木・月・土・羅喉・日・金・水（数え年1歳から）」で合っているか</li></ul></div>
+    <div class="tbd" style="max-width:620px;margin-left:auto;margin-right:auto"><b>要確認</b>住職に確認して載せます<ul><li>メールで申し込んだ方に、振替用紙を郵送する流れでよいか（このページはその前提で書いています）</li><li>FAXでも受け付けるか（受けるならFAX番号）</li><li>節分当日にお参り（参列）できるか、その時間</li><li>申込書をいつごろから送れるか（受付開始の時期）</li><li>あたり星は男女で分けているか（案内書の表は1枚で、男性の並びと同じ）。分けているなら、女性の並びが「計都・火・木・月・土・羅喉・日・金・水（数え年1歳から）」で合っているか</li></ul></div>
   </div>
 </section>
 
@@ -561,8 +586,9 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
     <div class="ch-h rv"><span class="k">五</span><h2 id="h-faq">よくあるご質問</h2></div>
     <div class="faq rv">
       <details><summary>星まつりは何月何日ですか？</summary><p class="a">毎年、二月の節分の日（例年2月3日）に執り行います。暦の上で一年が改まる節分に、その年のあたり星をおまつりしてご祈祷いたします。</p></details>
-      <details><summary>申し込みの締め切りはいつですか？</summary><p class="a">お申込み期間は、1月末までとなっております。ご祈祷を受ける方の姓名とあけての年齢（数え年）を祈念簿にご記入のうえ、お送りください。</p></details>
-      <details><summary>遠方に住んでいても申し込めますか？</summary><p class="a">お申し込みいただけます。祈念簿と祈祷料（同封の振替用紙）をお送りいただければ、節分にご祈祷ののち、御守札をお送りいたします。</p></details>
+      <details><summary>申し込みの締め切りはいつですか？</summary><p class="a">お申込み期間は、1月末までとなっております。メールかお電話でお申し込みください。</p></details>
+      <details><summary>メールで申し込めますか？</summary><p class="a">お申し込みいただけます。このページの「メールで申し込む」から、見本どおりにお申込者と、ご祈祷を受ける方お一人ずつの姓名・数え年・性別・ご祈祷の種類をお書きのうえお送りください。本覚院から振替用紙をお送りします。</p></details>
+      <details><summary>遠方に住んでいても申し込めますか？</summary><p class="a">お申し込みいただけます。メールかお電話でお申し込みいただき、祈祷料を振替用紙でお納めいただければ、節分にご祈祷ののち、御守札をお送りいたします。</p></details>
       <details><summary>自分のあたり星はどうやって分かりますか？</summary><p class="a">あけての年齢（数え年）と、男性か女性かで決まり、九つの星（九曜星）が一年ずつ順にめぐってきます。このページの「あなたの星」で生まれた年を選ぶと分かります。</p></details>
       <details><summary>あたり星が凶の年は、どうすればよいですか？</summary><p class="a">星まつりは、悪い年は悪事災難をまぬがれるよう、善い年は一層善くなるようにお祈りするものです。凶の年こそ、節分にあたり星をおまつりしてご祈祷をお受けください。</p></details>
       <details><summary>家族や知人の分も申し込めますか？</summary><p class="a">お申し込みいただけます。ご一族はもちろん、お知り合いの方々の分もごいっしょにお申し込みください。祈祷料はお一人につきの金額です。</p></details>
@@ -575,9 +601,12 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
   <div class="bg" aria-hidden="true"><img src="images/photos/sanmon-yoru.webp" alt="" loading="lazy" width="1600" height="1067" style="object-position:center 60%"></div>
   <div>
     <h2 id="h-musubi" class="rv">この一年を、<br>星とともに。</h2>
-    <p class="lead rv d1">お電話一本で、申込書をお送りいたします。<br>ご家族の分も、どうぞご一緒に。</p>
-    <a href="tel:0736562711" class="btn rv d2"><small>星まつりのお申し込み</small><b>0736-56-2711</b></a>
-    <p class="hours rv d3">受付時間 9:00〜17:00　／　お申込み期間は1月末まで</p>
+    <p class="lead rv d1">メールかお電話で、お気軽にお申し込みください。<br>ご家族の分も、どうぞご一緒に。</p>
+    <div class="musubi-btns rv d2">
+      <a href="#moushikomi" class="btn js-mail"><small>星まつりのお申し込み</small><b>メールで申し込む</b></a>
+      <a href="tel:0736562711" class="btn"><small>お電話で（9:00〜17:00）</small><b>0736-56-2711</b></a>
+    </div>
+    <p class="hours rv d3">お申込み期間は1月末まで</p>
   </div>
 </section>
 
@@ -591,7 +620,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
   <p style="font-size:11px">© 2026 Hongakuin All Rights Reserved.</p>
 </footer>
 
-<div class="dock" id="dock"><a href="tel:0736562711">☎　電話で申し込む</a></div>
+<div class="dock" id="dock"><a href="#moushikomi" class="js-mail">✉　メールで申し込む</a><a href="tel:0736562711">☎　電話</a></div>
 
 <script>
 (function () {
@@ -761,6 +790,39 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
     steps.forEach(function (li) { li.classList.toggle('lit', li.getBoundingClientRect().top < h * .6); });
   }
   addEventListener('scroll', sc, { passive:true }); addEventListener('resize', sc); sc();
+})();
+</script>
+<script>
+/* メールで申し込む：見本入りのメールを開く */
+(function () {
+  var addr = ['hongakuin28', 'gmail.com'].join('@');
+  var subject = '星まつり申込';
+  var body = [
+    '本覚院 星まつりを申し込みます。',
+    '',
+    '■ お申込者',
+    'お名前：',
+    'ご住所：〒',
+    'お電話：',
+    '',
+    '■ ご祈祷を受ける方（お一人ずつ）',
+    '1) 姓名：',
+    '   数え年：　　歳　／　性別：',
+    '   ご祈祷の種類：（例：普通祈祷 1,000円）',
+    '',
+    '2) 姓名：',
+    '   数え年：　　歳　／　性別：',
+    '   ご祈祷の種類：',
+    '',
+    '（3人目以降も同じようにお書きください）',
+    '',
+    '■ ご祈祷料の合計：　　　円',
+    '■ ご連絡事項：',
+    ''
+  ].join('\n');
+  var href = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  document.querySelectorAll('.js-mail').forEach(function (a) { a.href = href; });
+  document.querySelectorAll('.js-addr').forEach(function (e) { e.textContent = addr; });
 })();
 </script>
 </body>
