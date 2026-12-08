@@ -520,7 +520,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
         <label class="sr" for="calcY">生まれた年</label>
         <select id="calcY"><option value="">生まれた年を選んでください</option></select>
         <div class="ans" id="ans" aria-live="polite"><p class="wait">生まれた年を選ぶと、ここにあなたの星があらわれます。</p></div>
-        <p class="note">数え年は、生まれた年を1歳とし、お正月ごとに1歳ずつ加える数え方です。星の吉凶とことばは、本覚院の星祭の案内書「アケテの年（あたり星）の吉凶」によります。</p>
+        <p class="note">数え年は、生まれた年を1歳とし、お正月ごとに1歳ずつ加える数え方です。星の吉凶とことばは、本覚院の星祭の案内書「アケテの年（あたり星）の吉凶」によります。本命星は、1月1日〜節分の日にお生まれの方は前年の干支の星になります。</p>
       </div>
       <div class="ring rv d1">
         <svg viewBox="0 0 520 470" role="img" aria-label="九曜星の輪。九つのあたり星が数え年で順にめぐる">
@@ -742,15 +742,14 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
       if (!sel.value) { ans.innerHTML = '<p class="wait">生まれた年を選ぶと、ここにあなたの星があらわれます。</p>'; h1.textContent = '九曜星'; h2.textContent = ''; return; }
       var by = +sel.value, kazoe = T - by + 1;
       var i = (kazoe - 1) % 9, s = KUYO[i];
-      var e = ((by - 4) % 12 + 12) % 12, hm = STARS[IDX[e]], e2 = (e + 11) % 12, hm2 = STARS[IDX[e2]];
+      var e = ((by - 4) % 12 + 12) % 12, hm = STARS[IDX[e]];
       ans.classList.remove('pop'); void ans.offsetWidth; ans.classList.add('pop');
       ans.innerHTML = '<p class="you">' + T + '年 節分からの あなたのあたり星</p>' +
         '<p class="name">' + s.n + '<span class="kichi' + (s.g === 0 ? ' kyo' : '') + '">' + MARK[s.g] + ' ' + s.k + '</span></p>' +
         '<p class="yomi">' + s.y + '　／　' + 'あけての年齢　数え年 ' + kazoe + '歳</p>' +
         '<p class="oshie"><small>本覚院の案内書より</small>' + s.t + '</p>' +
         '<p class="msg">' + (s.g === 0 ? '星まわりのきびしい年こそ、節分にあたり星をおまつりし、災難をまぬがれるようお祈りいたします。' : s.g === 2 ? '善い年は、いっそう善くなるように。節分にあたり星をおまつりし、お祈りいたします。' : '一年を無事に過ごせるよう、節分にあたり星をおまつりし、お祈りいたします。') + '</p>' +
-        '<p class="honmyo">本命星（一生の星）は ' + hm.n + '（' + hm.y + '）・' + ETO[e] + '年の星です。' +
-          '<small>1月1日〜節分の日にお生まれの方は、前年の' + ETO[e2] + '年の星' + (hm2 === hm ? 'で、同じく' + hm.n + 'です。' : '、' + hm2.n + '（' + hm2.y + '）です。') + 'あたり星は変わりません。</small></p>' +
+        '<p class="honmyo">本命星（一生の星）は ' + hm.n + '（' + hm.y + '）・' + ETO[e] + '年の星です。</p>' +
         '<a class="btn sm go" href="#moushikomi"><b>この星をおまつりする</b></a>';
       ringS.forEach(function (g, j) { g.classList.add(j === i ? 'hit' : 'dim'); });
       h1.textContent = '数え年 ' + kazoe + '歳'; h2.textContent = s.n;
