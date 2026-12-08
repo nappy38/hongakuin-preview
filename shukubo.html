@@ -1059,6 +1059,11 @@ html,body{overflow-x:clip;}
 /* 2枚目を横長で見せる（精進料理のお膳） */
 @media(max-width:899px){.night .moment .m-after.m-yoko{width:88% !important;}.night .moment .m-after.m-yoko img{aspect-ratio:4/3 !important;}}
 @media(min-width:900px){.night .moment .m-after.m-yoko{grid-column:7/span 6 !important;}.night .moment.rev .m-after.m-yoko{grid-column:1/span 6 !important;}.night .moment .m-after.m-yoko img{aspect-ratio:4/3 !important;}}
+/* Instagram欄：ご予約の前に置き、明るい和紙の色に（ご予約→お寺の名前と住所を、ひと続きの夜に） */
+.sns{background:var(--washi);background-image:var(--fiber),var(--paper);color:var(--sumi);border-top:1px solid var(--line);}
+.sns-eyebrow{color:var(--gold-d);}
+.ig-big{border-color:var(--sumi);color:var(--sumi);}
+.ig-big:hover{background:var(--sumi);color:var(--washi);}
 </style>
 </head>
 
@@ -1536,6 +1541,18 @@ html,body{overflow-x:clip;}
 </section>
 
 <!-- ご相談・ご予約 -->
+<div class="sns">
+  <p class="sns-eyebrow">FOLLOW US</p>
+  <p class="ig-lead"><span class="bx">本覚院の<wbr>日々を、<wbr>Instagramで<wbr>お届けしています</span></p>
+  <div class="ig-grid">
+    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-kumotsu.webp" alt="灯明の下、本堂の壇にずらりと並んだお供え" loading="lazy" width="900" height="900"></a>
+    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-mandala.webp" srcset="images/insta-mandala-960.webp 960w, images/insta-mandala.webp 1280w" sizes="(max-width: 899px) 100vw, 60vw" alt="灯明に照らされた曼荼羅の掛軸" loading="lazy" width="1280" height="1280"></a>
+    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-gyoretsu.webp" alt="新緑の中、山門から石段を下りる僧侶の行列" loading="lazy" width="900" height="900"></a>
+    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-yuki-jizo.webp" alt="雪をかぶった、赤い前掛けのお地蔵さま" loading="lazy" width="900" height="900"></a>
+  </div>
+  <a href="https://www.instagram.com/koyasan_hongakuin/" class="sns-link ig-big" target="_blank" rel="noopener"><span class="ig-row"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Instagramを見る</span><span class="ig-handle">@koyasan_hongakuin</span></a>
+</div>
+
 <section class="cta on-dark" id="cta">
   <div class="cta-bg" aria-hidden="true"><img src="images/photos/sanmon-hoshi.webp" alt="" loading="lazy" width="1108" height="1295" style="object-position:center 55%"></div>
   <img class="cta-mon rv" src="images/mon-white.png" alt="" width="44" height="44" loading="lazy">
@@ -1566,18 +1583,6 @@ html,body{overflow-x:clip;}
 </main>
 
 <!-- SNS -->
-<div class="sns">
-  <p class="sns-eyebrow">FOLLOW US</p>
-  <p class="ig-lead"><span class="bx">本覚院の<wbr>日々を、<wbr>Instagramで<wbr>お届けしています</span></p>
-  <div class="ig-grid">
-    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-kumotsu.webp" alt="灯明の下、本堂の壇にずらりと並んだお供え" loading="lazy" width="900" height="900"></a>
-    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-mandala.webp" srcset="images/insta-mandala-960.webp 960w, images/insta-mandala.webp 1280w" sizes="(max-width: 899px) 100vw, 60vw" alt="灯明に照らされた曼荼羅の掛軸" loading="lazy" width="1280" height="1280"></a>
-    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-gyoretsu.webp" alt="新緑の中、山門から石段を下りる僧侶の行列" loading="lazy" width="900" height="900"></a>
-    <a href="https://www.instagram.com/koyasan_hongakuin/" target="_blank" rel="noopener"><img src="images/insta-yuki-jizo.webp" alt="雪をかぶった、赤い前掛けのお地蔵さま" loading="lazy" width="900" height="900"></a>
-  </div>
-  <a href="https://www.instagram.com/koyasan_hongakuin/" class="sns-link ig-big" target="_blank" rel="noopener"><span class="ig-row"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Instagramを見る</span><span class="ig-handle">@koyasan_hongakuin</span></a>
-</div>
-
 <footer>
   <img class="f-mon" src="images/mon-white.png" alt="" width="36" height="36" loading="lazy">
   <p><span class="bx">高野山 別格本山 本覚院</span></p>
