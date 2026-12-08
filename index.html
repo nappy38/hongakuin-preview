@@ -1080,6 +1080,15 @@ html.cv-off main>*,html.cv-off .sns,html.cv-off footer{content-visibility:visibl
 
 /* 横はみ出し防止（自動翻訳で文字が伸びても画面が縮まないように） */
 html,body{overflow-x:clip;}
+/* 900〜1199px（スマホ横向き・PC版表示・タブレット）：左右の余白をそろえる */
+@media(min-width:900px) and (max-width:1199px){
+  .hero-nav a{padding:0 9px;min-width:40px;}
+  .stay-wrap{padding:0 40px;}
+  .ft{align-items:center;}
+  .ft:nth-child(1) .ft-fig{grid-column:1 / 8;} .ft:nth-child(1) .ft-text{grid-column:8 / 13;}
+  .ft:nth-child(2) .ft-fig{grid-column:6 / 13;} .ft:nth-child(2) .ft-text{grid-column:1 / 6;}
+  .ft:nth-child(3) .ft-fig{grid-column:1 / 8;} .ft:nth-child(3) .ft-text{grid-column:8 / 13;}
+}
 </style>
 </head>
 <body class="at-top">
