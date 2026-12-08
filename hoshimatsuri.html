@@ -182,10 +182,11 @@ html.go .dipper .shikyoku{animation:fade2 1.6s ease 1.2s forwards}
 @keyframes fade2{to{opacity:.45}}
 .dipper .pole circle.core{fill:#fff}
 /* 一字金輪仏頂の種子（ボロン）：試作。フォントが読めたときだけ出す */
-.dipper .bonji{font-family:"Noto Sans Siddham";font-size:54px;fill:#f1dcae;text-anchor:middle;opacity:0;filter:url(#bonjiGlow)}
+.dipper .bonji{font-family:"Noto Sans Siddham";font-size:64px;fill:#f6e6c4;text-anchor:middle;opacity:0;filter:url(#bonjiGlow)}
 html.go .dipper .bonji.ok{animation:bonjiIn 3.5s ease 3.4s forwards}
-@keyframes bonjiIn{to{opacity:.78}}
+@keyframes bonjiIn{to{opacity:.9}}
 .dipper .pole.bj circle.core{opacity:0}
+.dipper .pole.bj circle.glow{opacity:.45}
 .dipper .ln{fill:none;stroke:var(--gold);stroke-width:.9;stroke-linecap:round;opacity:.65;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .dipper .st circle.core{fill:#fff}
 .dipper .st circle.glow{fill:url(#starGlow)}
@@ -501,7 +502,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
   <div class="hero-in">
     <svg class="dipper" viewBox="0 0 520 520" aria-hidden="true">
       <defs>
-        <filter id="bonjiGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="bonjiGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <radialGradient id="starGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#f1dcae" stop-opacity=".55"/><stop offset="1" stop-color="#f1dcae" stop-opacity="0"/></radialGradient>
       </defs>
       <g class="ten" id="ten"></g>
@@ -744,9 +745,9 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
     pg.appendChild(el('circle', { cx:PX, cy:PY, r:3.6, class:'core' }));
     gs.appendChild(pg);
     // 天の中心に、一字金輪仏頂の種子ボロン（bhrūṃ）
-    var BJ = '\u{115A5}\u{115BF}\u{115A8}\u{115B3}\u{115BD}', bj = el('text', { x:PX, y:PY + 20, class:'bonji' }); bj.textContent = BJ;
+    var BJ = '\u{115A5}\u{115BF}\u{115A8}\u{115B3}\u{115BD}', bj = el('text', { x:PX, y:PY + 24, class:'bonji' }); bj.textContent = BJ;
     gs.insertBefore(bj, pg);
-    if (document.fonts && document.fonts.load) document.fonts.load('54px "Noto Sans Siddham"', BJ).then(function (f) { if (f.length) { bj.classList.add('ok'); pg.classList.add('bj'); } });
+    if (document.fonts && document.fonts.load) document.fonts.load('64px "Noto Sans Siddham"', BJ).then(function (f) { if (f.length) { bj.classList.add('ok'); pg.classList.add('bj'); } });
     var pt = el('text', { x:PX + 98, y:PY - 18, class:'nm' }); pt.textContent = '北極星'; pt.style.setProperty('--i', 8); gs.appendChild(pt);
   })();
 
