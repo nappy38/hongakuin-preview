@@ -262,6 +262,9 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .ans .name{font-size:clamp(36px,5vw,46px);letter-spacing:.24em;line-height:1.4;margin-top:6px;
   background:linear-gradient(180deg,#fff,var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ans .yomi{font-size:14px;letter-spacing:.3em;color:var(--mist)}
+.ans .age{margin-top:4px;font-size:14px;letter-spacing:.14em;color:var(--mist)}.ans .age b{font-weight:500;color:var(--gold-2);letter-spacing:.1em}
+.ans .oshie,.ans .msg,.ans .honmyo{word-break:auto-phrase;text-wrap:pretty}
+@media(max-width:520px){.ask{padding:24px 20px}.ans .you{letter-spacing:.2em}.ans .name{font-size:38px;letter-spacing:.16em}.ans .kichi{margin-left:10px;padding:1px 10px;font-size:13px;letter-spacing:.14em;position:relative;top:-6px}.ans .yomi{letter-spacing:.2em}.ans .oshie{margin-top:18px;padding:14px 16px;font-size:15.5px;line-height:1.9}.ans .msg{margin-top:18px;font-size:15.5px;line-height:1.9}.ans .honmyo{margin-top:14px;font-size:14px;line-height:1.8}.ans .go{display:flex;justify-content:center;width:100%;margin-top:24px}}
 .ans .msg{margin-top:14px;font-size:16px;line-height:2;color:rgba(248,246,255,.95)}
 .ans .go{display:inline-flex;margin-top:20px}
 .ans.pop .name{animation:namePop 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -461,6 +464,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .dock.on{transform:none}
 .dock{gap:8px}.dock a:last-child{flex:0 0 32%}.dock a{flex:1;text-align:center;padding:15px;background:rgba(10,13,34,.9);backdrop-filter:blur(8px);border:1px solid var(--gold);color:var(--gold-2);letter-spacing:.2em;font-size:15px}
+@media(max-width:520px){.dock{left:0;right:0;bottom:0;gap:0;padding-bottom:env(safe-area-inset-bottom);background:rgba(8,10,28,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(212,180,122,.5)}.dock a{padding:15px 10px;background:none;border:0;font-size:14px;letter-spacing:.16em}.dock a:last-child{border-left:1px solid rgba(212,180,122,.35)}body{padding-bottom:56px}}
 @media(min-width:900px){.dock{display:none}}
 
 @media(prefers-reduced-motion:reduce){
@@ -805,7 +809,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
       ans.classList.remove('pop'); void ans.offsetWidth; ans.classList.add('pop');
       ans.innerHTML = '<p class="you">' + T + '年 節分からの あなたのあたり星</p>' +
         '<p class="name">' + s.n + '<span class="kichi' + (s.g === 0 ? ' kyo' : '') + '">' + MARK[s.g] + ' ' + s.k + '</span></p>' +
-        '<p class="yomi">' + s.y + '　／　' + 'あけての年齢　数え年 ' + kazoe + '歳</p>' +
+        '<p class="yomi">' + s.y + '</p><p class="age">あけての年齢　<b>数え年 ' + kazoe + '歳</b></p>' +
         '<p class="oshie">' + s.t + '</p>' +
         '<p class="msg">' + (s.g === 0 ? '星まわりのきびしい年こそ、節分にあたり星をおまつりし、災難をまぬがれるようお祈りいたします。' : s.g === 2 ? '善い年は、いっそう善くなるように。節分にあたり星をおまつりし、お祈りいたします。' : '一年を無事に過ごせるよう、節分にあたり星をおまつりし、お祈りいたします。') + '</p>' +
         '<p class="honmyo">本命星（一生の星）は ' + hm.n + '（' + hm.y + '）・' + ETO[e] + '年の星です。</p>' +
