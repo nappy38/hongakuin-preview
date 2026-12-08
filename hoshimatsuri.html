@@ -290,6 +290,7 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .ans .oshie{margin-top:14px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(212,180,122,.06);font-size:16px;line-height:2}
 .ans .oshie small{display:block;font-size:12.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:4px}
 .ans .honmyo{margin-top:12px;font-size:14.5px;color:var(--mist)}
+.ans .honmyo small{display:block;margin-top:6px;font-size:13.5px;line-height:1.9;color:var(--mist)}
 .hayami{margin:64px auto 0;max-width:880px;border:1px solid var(--line)}
 .hayami summary{list-style:none;cursor:pointer;padding:20px 24px;text-align:center;letter-spacing:.24em;color:var(--gold-2)}
 .hayami summary::-webkit-details-marker{display:none}
@@ -518,7 +519,6 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
         <p class="q">あたり星をしらべる</p>
         <label class="sr" for="calcY">生まれた年</label>
         <select id="calcY"><option value="">生まれた年を選んでください</option></select>
-        <label><input type="checkbox" id="calcE">1月1日〜節分の日に生まれた<br>（本命星の判定にだけ使います）</label>
         <div class="ans" id="ans" aria-live="polite"><p class="wait">生まれた年を選ぶと、ここにあなたの星があらわれます。</p></div>
         <p class="note">数え年は、生まれた年を1歳とし、お正月ごとに1歳ずつ加える数え方です。星の吉凶とことばは、本覚院の星祭の案内書「アケテの年（あたり星）の吉凶」によります。</p>
       </div>
@@ -730,7 +730,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
 
   /* ── あたり星をしらべる（本命星もあわせて） ── */
   (function () {
-    var sel = document.getElementById('calcY'), chk = document.getElementById('calcE'), ans = document.getElementById('ans');
+    var sel = document.getElementById('calcY'), ans = document.getElementById('ans');
     var h1 = document.getElementById('hub1'), h2 = document.getElementById('hub2');
     var html = '';
     for (var y = T; y >= 1920; y--) html += '<option value="' + y + '">' + y + '年（' + era(y) + '年）生まれ</option>';
@@ -742,19 +742,20 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
       if (!sel.value) { ans.innerHTML = '<p class="wait">生まれた年を選ぶと、ここにあなたの星があらわれます。</p>'; h1.textContent = '九曜星'; h2.textContent = ''; return; }
       var by = +sel.value, kazoe = T - by + 1;
       var i = (kazoe - 1) % 9, s = KUYO[i];
-      var yr = by - (chk.checked ? 1 : 0), e = ((yr - 4) % 12 + 12) % 12, hm = STARS[IDX[e]];
+      var e = ((by - 4) % 12 + 12) % 12, hm = STARS[IDX[e]], e2 = (e + 11) % 12, hm2 = STARS[IDX[e2]];
       ans.classList.remove('pop'); void ans.offsetWidth; ans.classList.add('pop');
       ans.innerHTML = '<p class="you">' + T + '年 節分からの あなたのあたり星</p>' +
         '<p class="name">' + s.n + '<span class="kichi' + (s.g === 0 ? ' kyo' : '') + '">' + MARK[s.g] + ' ' + s.k + '</span></p>' +
         '<p class="yomi">' + s.y + '　／　' + 'あけての年齢　数え年 ' + kazoe + '歳</p>' +
         '<p class="oshie"><small>本覚院の案内書より</small>' + s.t + '</p>' +
         '<p class="msg">' + (s.g === 0 ? '星まわりのきびしい年こそ、節分にあたり星をおまつりし、災難をまぬがれるようお祈りいたします。' : s.g === 2 ? '善い年は、いっそう善くなるように。節分にあたり星をおまつりし、お祈りいたします。' : '一年を無事に過ごせるよう、節分にあたり星をおまつりし、お祈りいたします。') + '</p>' +
-        '<p class="honmyo">本命星（一生の星）は ' + hm.n + '（' + hm.y + '）・' + ETO[e] + '年の星です。</p>' +
+        '<p class="honmyo">本命星（一生の星）は ' + hm.n + '（' + hm.y + '）・' + ETO[e] + '年の星です。' +
+          '<small>1月1日〜節分の日にお生まれの方は、前年の' + ETO[e2] + '年の星' + (hm2 === hm ? 'で、同じく' + hm.n + 'です。' : '、' + hm2.n + '（' + hm2.y + '）です。') + 'あたり星は変わりません。</small></p>' +
         '<a class="btn sm go" href="#moushikomi"><b>この星をおまつりする</b></a>';
       ringS.forEach(function (g, j) { g.classList.add(j === i ? 'hit' : 'dim'); });
       h1.textContent = '数え年 ' + kazoe + '歳'; h2.textContent = s.n;
     }
-    sel.addEventListener('change', f); chk.addEventListener('change', f);
+    sel.addEventListener('change', f);
   })();
 
   /* ── 夜空（流れ星つき） ── */
