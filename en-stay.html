@@ -1401,6 +1401,12 @@ html,body{overflow-x:clip;}
 .sns-eyebrow{color:var(--gold-d);}
 .ig-big{border-color:var(--sumi);color:var(--sumi);}
 .ig-big:hover{background:var(--sumi);color:var(--washi);}
+/* 一夜の結び：星空の山門（縦長の写真を、そのまま中央に） */
+.night .moment.m-sky{display:block !important;max-width:560px;margin-left:auto;margin-right:auto;}
+.night .moment.m-sky>figure{margin:0 !important;}
+.night .moment.m-sky>figure img{aspect-ratio:1108/1477 !important;}
+.night .moment.m-sky>div.rv{text-align:center;padding-top:28px;}
+.night .moment.m-sky .m-time{justify-content:center;}
 </style>
 </head>
 <body>
@@ -1564,6 +1570,15 @@ html,body{overflow-x:clip;}
           <p class="m-text">At Danjō Garan, the vermilion Konpon Daitō pagoda and the Chūmon gate glow against the night. Lights out at the temple is 9 pm — watch your step on the paths. And then there is Okunoin after dark: lantern light floating among the ancient cedars, a different place entirely from the one you see by day.</p>
         </div>
         <figure class="rv-img m-after m-big"><img src="images/photos/okunoin-yoru-yoko.webp" srcset="images/photos/okunoin-yoru-yoko-960.webp 960w, images/photos/okunoin-yoru-yoko.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="Lanterns reflected on the wet stone path and bridge at Okunoin at night" width="1600" height="1067" loading="lazy"></figure>
+      </article>
+      <article class="moment m-sky">
+        <figure class="rv-img"><img src="images/photos/sanmon-hoshi.webp" srcset="images/photos/sanmon-hoshi-960.webp 720w, images/photos/sanmon-hoshi.webp 1108w" sizes="(max-width: 899px) 100vw, 560px" alt="The temple gate glowing under a starry night sky" width="1108" height="1477" loading="lazy"></figure>
+        <div class="rv">
+          <p class="m-time"><b>Late night</b><small>Stars</small></p>
+          <h3 class="m-title">Under the stars</h3>
+          <p class="m-mono">The mountain falls asleep.</p>
+          <p class="m-text">As the night deepens, stars spread out above the temple gate — on winter nights, Orion shines clearly. Before you head back to your room, take a moment to look up.</p>
+        </div>
       </article>
     </div>
   </div>
