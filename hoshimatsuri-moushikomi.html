@@ -81,7 +81,6 @@ table{width:100%;border-collapse:collapse}
 .list td.yr{width:24mm;text-align:right;padding-right:1mm;font-size:8pt;white-space:nowrap}
 .list td.yr i{display:block;text-align:left;font-style:normal;font-size:6.5pt;color:var(--thin);padding-left:.8mm;margin-bottom:1mm}
 .list td.age{width:12mm;text-align:right;padding-right:1mm;font-size:8pt}
-.list td.sx{width:13mm;font-size:9pt;letter-spacing:.2em}
 .list td.kd{width:17mm}
 .list td.yen{width:23mm;text-align:right;padding-right:1.2mm;font-size:8.5pt}
 .list tfoot td{height:9mm;font-weight:600;letter-spacing:.2em}
@@ -164,7 +163,7 @@ table{width:100%;border-collapse:collapse}
 
   <h2>ご祈祷を受ける方<small>（お一人ずつ。ご家族・お知り合いの分もお書きいただけます）</small></h2>
   <table class="list">
-    <thead><tr><th></th><th>姓名<br><span style="font-size:7pt">（上の欄にふりがな）</span></th><th>生まれ年</th><th>数え年</th><th>性別</th><th>ご祈祷<br>の種類<br><span style="font-size:7pt">（番号）</span></th><th>ご祈祷料</th></tr></thead>
+    <thead><tr><th></th><th>姓名<br><span style="font-size:7pt">（上の欄にふりがな）</span></th><th>生まれ年</th><th>数え年</th><th>ご祈祷<br>の種類<br><span style="font-size:7pt">（番号）</span></th><th>ご祈祷料</th></tr></thead>
     <tbody id="rows"></tbody>
     <tfoot><tr><td colspan="6" class="lbl">ご祈祷料の合計</td><td class="yen">円</td></tr></tfoot>
   </table>
@@ -202,7 +201,7 @@ table{width:100%;border-collapse:collapse}
   var tb = document.getElementById('rows'), h = '';
   for (var i = 1; i <= 7; i++) {
     h += '<tr><td class="no">' + i + '</td><td class="nm"><span class="kana"></span></td>' +
-      '<td class="yr"><i>昭・平・令・西暦</i>年</td><td class="age">歳</td><td class="sx">男・女</td><td class="kd"></td><td class="yen">円</td></tr>';
+      '<td class="yr"><i>昭・平・令・西暦</i>年</td><td class="age">歳</td><td class="kd"></td><td class="yen">円</td></tr>';
   }
   tb.innerHTML = h;
   var addr = ['hongakuin28', 'gmail.com'].join('@');
