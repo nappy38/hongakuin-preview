@@ -10,9 +10,6 @@
 <title>星まつり（節分の星供祈祷）｜高野山 別格本山 本覚院</title>
 <meta name="description" content="高野山 別格本山 本覚院の星まつり（節分・2月3日）のご案内。数え年で決まるその年のあたり星（九曜星）をおまつりし、開運厄除・無病息災をお祈りします。あたり星の吉凶早見、御祈祷料（1,000円〜）、申込方法（一月末日まで・遠方可）もご案内します。">
 <meta name="robots" content="noindex, nofollow"><!-- 確認用。本番公開時に削除 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Siddham&amp;text=%F0%91%96%A5%F0%91%96%BF%F0%91%96%A8%F0%91%96%B3%F0%91%96%BD&amp;display=block" rel="stylesheet">
 <link rel="canonical" href="https://www.hongakuin.jp/hoshimatsuri.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="高野山 別格本山 本覚院">
@@ -181,8 +178,8 @@ html.go .dipper .ten{animation:fade 2s ease 1.4s forwards}
 html.go .dipper .shikyoku{animation:fade2 1.6s ease 1.2s forwards}
 @keyframes fade2{to{opacity:.45}}
 .dipper .pole circle.core{fill:#fff}
-/* 一字金輪仏頂の種子（ボロン）：試作。フォントが読めたときだけ出す */
-.dipper .bonji{font-family:"Noto Sans Siddham";font-size:64px;fill:#f6e6c4;text-anchor:middle;opacity:0;filter:url(#bonjiGlow)}
+/* 一字金輪仏頂の種子（ボロン）：Noto Sans Siddham の字形を絵にしたもの（試作） */
+.dipper .bonji{opacity:0;filter:url(#bonjiGlow)}
 html.go .dipper .bonji.ok{animation:bonjiIn 3.5s ease 3.4s forwards}
 @keyframes bonjiIn{to{opacity:.9}}
 .dipper .pole.bj circle.core{opacity:0}
@@ -747,9 +744,8 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
     pg.appendChild(el('circle', { cx:PX, cy:PY, r:3.6, class:'core' }));
     gs.appendChild(pg);
     // 天の中心に、一字金輪仏頂の種子ボロン（bhrūṃ）
-    var BJ = '\u{115A5}\u{115BF}\u{115A8}\u{115B3}\u{115BD}', bj = el('text', { x:PX, y:PY + 24, class:'bonji' }); bj.textContent = BJ;
-    gs.insertBefore(bj, pg);
-    if (document.fonts && document.fonts.load) document.fonts.load('64px "Noto Sans Siddham"', BJ).then(function (f) { if (f.length) { bj.classList.add('ok'); pg.classList.add('bj'); } });
+    var bj = el('image', { href:'images/bonji-boron.webp', x:PX - 20.5, y:PY - 33, width:41, height:66, class:'bonji ok', preserveAspectRatio:'xMidYMid meet' });
+    gs.insertBefore(bj, pg); pg.classList.add('bj');
     var pt = el('text', { x:PX + 98, y:PY - 18, class:'nm' }); pt.textContent = '北極星'; pt.style.setProperty('--i', 8); gs.appendChild(pt);
   })();
 
