@@ -1064,12 +1064,20 @@ html,body{overflow-x:clip;}
 .sns-eyebrow{color:var(--gold-d);}
 .ig-big{border-color:var(--sumi);color:var(--sumi);}
 .ig-big:hover{background:var(--sumi);color:var(--washi);}
-/* 一夜の結び：星空の山門（縦長の写真を、そのまま中央に） */
-.night .moment.m-sky{display:block !important;max-width:560px;margin-left:auto;margin-right:auto;}
-.night .moment.m-sky>figure{margin:0 !important;}
+/* 一夜の結び：星空の山門。少し間をおいて、余韻として置く */
+.night .moment.m-sky{display:block !important;margin-top:144px !important;}
+.night .moment.m-sky::before{content:'';display:block;width:1px;height:56px;margin:0 auto 48px;background:linear-gradient(rgba(241,223,180,0),rgba(241,223,180,.55));}
+.night .moment.m-sky>figure{margin:0 calc(-1*var(--gut)) !important;}
 .night .moment.m-sky>figure img{aspect-ratio:1108/1477 !important;}
-.night .moment.m-sky>div.rv{text-align:center;padding-top:28px;}
+.night .moment.m-sky>div.rv{text-align:center;padding-top:32px;max-width:22em;margin:0 auto;}
 .night .moment.m-sky .m-time{justify-content:center;}
+@media(min-width:900px){
+  .night .moment.m-sky{display:grid !important;grid-template-columns:repeat(12,minmax(0,1fr)) !important;column-gap:28px !important;align-items:center !important;margin-top:200px !important;}
+  .night .moment.m-sky::before{grid-column:1/-1;grid-row:1;height:88px;margin-bottom:80px;}
+  .night .moment.m-sky>figure{grid-column:2/span 5;grid-row:2;margin:0 !important;}
+  .night .moment.m-sky>div.rv{grid-column:8/span 4;grid-row:2;align-self:center;text-align:left;padding:0;margin:0;max-width:none;}
+  .night .moment.m-sky .m-time{justify-content:flex-start;}
+}
 </style>
 </head>
 
@@ -1279,7 +1287,7 @@ html,body{overflow-x:clip;}
         <figure class="rv-img"><img src="images/photos/ohiroma-ozen.webp" alt="精進料理のお膳がずらりと並んだ大広間" width="960" height="720" loading="lazy"><figcaption class="rv"><span class="bx"><b>大広間<wbr>（2階）</b><span><wbr>2階の<wbr>大広間では、<wbr>団体での<wbr>ご宿泊の<wbr>お食事や、<wbr>仏前結婚式の<wbr>宴席を<wbr>ご用意いたします。<wbr>たくさんの<wbr>お膳が<wbr>並ぶ<wbr>光景は、<wbr>宿坊ならではです。</span></span></figcaption></figure>
         <figure class="rv-img"><img src="images/photos/chisen-kyaku.webp" srcset="images/photos/chisen-kyaku-960.webp 960w, images/photos/chisen-kyaku.webp 1600w" sizes="(max-width: 899px) 100vw, 40vw" alt="客室の窓辺から眺める池泉庭。苔むした石橋と島、錦鯉の泳ぐ池" width="1600" height="1200" loading="lazy"><figcaption class="rv"><span class="bx"><b>池泉庭</b><span>本覚院の<wbr>5つの<wbr>庭園の<wbr>ひとつ。<wbr>作庭の<wbr>形式美が<wbr>各所に<wbr>息づき、<wbr>四季折々の<wbr>風情が<wbr>楽しめます。<wbr>静寂の<wbr>なかに<wbr>流れる<wbr>水の<wbr>音、<wbr>鳥や<wbr>虫の<wbr>声に<wbr>心が<wbr>癒されます。</span></span></figcaption></figure>
         <figure class="rv-img"><img src="images/fudo-myoo-z2.webp" srcset="images/fudo-myoo-z2-960.webp 960w, images/fudo-myoo-z2.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="本堂へ向かう廊下にお祀りする修身不動明王。剣と羂索を手に、炎を背負う" width="1600" height="1200" loading="lazy"><figcaption class="rv"><span class="bx"><b>修身<wbr>不動明王</b><span>本堂へ<wbr>向かう<wbr>廊下に<wbr>お祀りする<wbr>不動明王さま。<wbr>秘仏の<wbr>ご本尊とは<wbr>別に、<wbr>どなたでも<wbr>手を合わせ、<wbr>願いを<wbr>託して<wbr>いただけます。<wbr>右手の<wbr>剣で<wbr>迷いを<wbr>断ち切り、<wbr>左手の<wbr>羂索<wbr>（けんさく）で、<wbr>どんな<wbr>人も<wbr>取り<wbr>こぼさず<wbr>救い<wbr>上げると<wbr>いわれます。</span></span></figcaption></figure>
-        <figure class="w rv-img"><img src="images/photos/jizo-boshi.webp" srcset="images/photos/jizo-boshi-960.webp 960w, images/photos/jizo-boshi.webp 1280w" sizes="(max-width: 899px) 100vw, 80vw" alt="毛糸の帽子とマフラー、花柄のケープで着ぶくれた、石のお地蔵さまたち" width="1280" height="548" loading="lazy" style="object-position:center 30%"><figcaption class="rv"><span class="bx"><b>ぬく<wbr>ぬくの<wbr>お地蔵さま</b><span>毛糸の<wbr>帽子に<wbr>マフラー、<wbr>花柄の<wbr>ケープ。<wbr>寒い<wbr>季節には、<wbr>お地蔵さまたちも<wbr>あたたかな<wbr>装いで<wbr>お迎えします。</span></span></figcaption></figure>
+        <figure class="w rv-img"><img src="images/photos/jizo-boshi.webp" srcset="images/photos/jizo-boshi-960.webp 960w, images/photos/jizo-boshi.webp 1280w" sizes="(max-width: 899px) 100vw, 80vw" alt="毛糸の帽子とマフラー、花柄のケープで着ぶくれた、石のお地蔵さまたち" width="1280" height="548" loading="lazy" style="object-position:center 30%"><figcaption class="rv"><span class="bx"><b>ぬく<wbr>ぬくの<wbr>お地蔵さま</b><span>毛糸の帽子に<wbr>マフラー、<wbr>花柄のケープ。<wbr>寒い季節には、<wbr>お地蔵さまたちも<wbr>あたたかな装いで<wbr>お迎えします。</span></span></figcaption></figure>
         <figure class="rv-img"><img src="images/photos/ebisu.webp" srcset="images/photos/ebisu-960.webp 960w, images/photos/ebisu.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="人と同じ目の高さでお祀りされたえびすさん" width="1600" height="1200" loading="lazy"><figcaption class="rv"><span class="bx"><b>えびすさん</b><span><wbr>商売繁昌・五穀豊穣の<wbr>福の<wbr>神。<wbr>に<wbr>こに<wbr>このえびす顔を<wbr>正面から<wbr>拝めるよう、<wbr>人と<wbr>同じ<wbr>目の<wbr>高さに<wbr>お祀りしています。</span></span></figcaption></figure>
         <figure class="rv-img"><img src="images/photos/odaki-jizo.webp" srcset="images/photos/odaki-jizo-960.webp 960w, images/photos/odaki-jizo.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="赤い毛糸の帽子と前掛けをつけ、宝珠を手にした石のお抱え地蔵さま" width="1600" height="1538" loading="lazy" style="object-position:center 12%"><figcaption class="rv"><span class="bx"><b>だっこ地蔵さん</b><span><wbr>座布団ごと<wbr>抱え上げ、<wbr>願いごとを<wbr>して<wbr>もう<wbr>一度。<wbr>最初より<wbr>軽く<wbr>感じたら、<wbr>願いが<wbr>叶うと<wbr>伝えられています。</span></span></figcaption></figure>
         <figure class="w rv-img"><img src="images/photos/teien-mado-3.webp" srcset="images/photos/teien-mado-3-960.webp 960w, images/photos/teien-mado-3.webp 1600w" sizes="(max-width: 899px) 100vw, 60vw" alt="窓越しに眺める重森三玲設計の苔の石庭" width="1600" height="1200" loading="lazy"><figcaption class="rv"><span class="bx"><b>重森三玲の<wbr>石庭と<wbr>茶室</b><span>苔の<wbr>石庭は、<wbr>東福寺方丈庭園などで<wbr>知られる<wbr>昭和の<wbr>作庭家・重森三玲<wbr>（1896〜1975）に<wbr>よる<wbr>ものです。<wbr>回廊を<wbr>巡りながら<wbr>眺めると、<wbr>石が<wbr>左右に、<wbr>さらには<wbr>上下にも<wbr>動くかのような<wbr>錯覚を<wbr>覚えるよう、<wbr>複雑に<wbr>配置されています。<wbr>この<wbr>庭を<wbr>見下ろすように、<wbr>離れの<wbr>茶室が<wbr>佇んでいます。</span></span></figcaption></figure>
