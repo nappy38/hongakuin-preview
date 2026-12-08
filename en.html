@@ -1426,6 +1426,12 @@ html,body{overflow-x:clip;}
 .sns-eyebrow{color:var(--gold-d);}
 .ig-big{border-color:var(--sumi);color:var(--sumi);}
 .ig-big:hover{background:var(--sumi);color:var(--washi);}
+/* 一夜の結び：星空の山門（縦長の写真を、そのまま中央に） */
+.night .moment.m-sky{display:block !important;max-width:560px;margin-left:auto;margin-right:auto;}
+.night .moment.m-sky>figure{margin:0 !important;}
+.night .moment.m-sky>figure img{aspect-ratio:1108/1477 !important;}
+.night .moment.m-sky>div.rv{text-align:center;padding-top:28px;}
+.night .moment.m-sky .m-time{justify-content:center;}
 </style>
 </head>
 <body>
@@ -1741,6 +1747,15 @@ html,body{overflow-x:clip;}
           <p class="m-time"><b>Night</b></p>
           <h3 class="m-title">Mountain silence</h3>
           <p class="m-text">Night on Kōyasan is astonishingly quiet, lit only by lanterns — a lovely time for a gentle walk. There is no curfew (lights out at the temple is 9:00 pm); we will explain how to come and go at night when you check in.</p>
+        </div>
+      </article>
+      <article class="moment m-sky">
+        <figure class="rv-img"><img src="images/photos/sanmon-hoshi.webp" srcset="images/photos/sanmon-hoshi-960.webp 720w, images/photos/sanmon-hoshi.webp 1108w" sizes="(max-width: 899px) 100vw, 560px" alt="The temple gate glowing under a starry night sky" width="1108" height="1477" loading="lazy"></figure>
+        <div class="rv">
+          <p class="m-time"><b>Late night</b><small>Stars</small></p>
+          <h3 class="m-title">Under the stars</h3>
+          <p class="m-mono">The mountain falls asleep.</p>
+          <p class="m-text">As the night deepens, stars spread out above the temple gate — on winter nights, Orion shines clearly. Before you head back to your room, take a moment to look up.</p>
         </div>
       </article>
     </div>
