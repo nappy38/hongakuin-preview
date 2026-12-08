@@ -300,9 +300,6 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .hyo-key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:16px 0 8px;font-size:13px;letter-spacing:.12em;color:var(--mist)}
 .hyo-key .c::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
 .hyo-key .dk::before{background:rgba(212,180,122,.16)}
-.hyo-key .ym::before{background:rgba(110,160,230,.5)}
-.hyo-key .yf::before{background:rgba(230,130,175,.5)}
-.hyo-key .yb::before{background:linear-gradient(135deg,rgba(110,160,230,.6) 50%,rgba(230,130,175,.6) 50%)}
 .hyo-row{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;padding:16px 0;border-top:1px solid var(--line)}
 .hyo-row.dk{background:linear-gradient(90deg,rgba(212,180,122,.1),rgba(212,180,122,.03))}
 .hyo-st{padding-left:6px}
@@ -311,16 +308,11 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .hyo-st p{margin-top:6px;font-size:13px;line-height:1.8;color:var(--mist)}
 .hyo-ages{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 .hyo-ages span{min-width:76px;padding:5px 8px 4px;border:1px solid var(--line);text-align:center;line-height:1.35}
-.hyo-ages span b{display:block;font-weight:500;font-size:17px;letter-spacing:.04em}
-.hyo-ages span small{display:block;font-size:11px;letter-spacing:.02em;color:var(--mist);white-space:nowrap}
-.hyo-ages span i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.1em;color:#fff}
-.hyo-ages .ym{background:rgba(110,160,230,.42);border-color:rgba(140,180,240,.8)}
-.hyo-ages .yf{background:rgba(230,130,175,.42);border-color:rgba(240,160,200,.8)}
-.hyo-ages .yb{background:linear-gradient(135deg,rgba(110,160,230,.5) 50%,rgba(230,130,175,.5) 50%);border-color:rgba(220,190,230,.8)}
-.hyo-ages .ym small,.hyo-ages .yf small,.hyo-ages .yb small{color:#fff}
+.hyo-ages span b{display:block;font-weight:400;font-size:12.5px;color:var(--mist);letter-spacing:.04em}
+.hyo-ages span em{font-style:normal;font-size:10.5px}
+.hyo-ages span small{display:block;font-size:14.5px;letter-spacing:.02em;color:var(--star);white-space:nowrap}
 .hyo-cap{margin-top:14px;font-size:13px;color:var(--mist);line-height:1.8}
-@media(max-width:620px){.hyo-row{grid-template-columns:1fr}.hyo-st p{display:none}.hyo-ages span{min-width:0;flex:1 0 calc(25% - 6px)}}
-.ans .yaku{margin-top:12px;padding:8px 14px;border:1px solid rgba(230,150,190,.7);background:rgba(230,130,175,.12);font-size:15px;line-height:1.9}
+@media(max-width:620px){.hyo-row{grid-template-columns:1fr}.hyo-st p{display:none}.hyo-ages span{min-width:0;flex:1 0 calc(33.3% - 6px)}}
 .kotoba{max-width:720px;margin:0 auto;padding:clamp(30px,5vw,56px);border:1px solid var(--line);background:rgba(10,13,34,.5);position:relative}
 .kotoba::before{content:"本覚院の星祭のお勧め";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--night);padding:0 16px;font-size:12px;line-height:1.6;letter-spacing:.3em;white-space:nowrap;color:var(--gold)}
 @media(max-width:520px){.kotoba{padding:36px 22px 30px}.kotoba::before{letter-spacing:.16em;padding:0 10px}}
@@ -541,12 +533,12 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
       </div>
     </div>
     <details class="hayami rv">
-      <summary><span id="hyoTitle">吉凶表</span>　生まれ年と数え年の早見表</summary>
+      <summary>生まれ年で見る　<span id="hyoTitle">あたり星の早見表</span></summary>
       <div class="hyo">
-        <p class="hyo-lead">年齢で色の付いたところは厄年、大凶です。星供養にて悪い年は悪事災難を免れるように、善い年は一層善くなるように御祈願される事をお勧めします。</p>
-        <p class="hyo-key"><span class="c dk">大凶の星</span><span class="c ym">男厄</span><span class="c yf">女厄</span><span class="c yb">厄年 男女</span></p>
+        <p class="hyo-lead">ご自身やご家族の<b>生まれた年</b>をさがしてください。その段の星が、この節分からの一年のあたり星です。</p>
+        <p class="hyo-key"><span class="c dk">大凶の星（羅喉・火・計都）</span></p>
         <div id="hayami"></div>
-        <p class="hyo-cap">年齢は数え年（あけての年齢）。星の吉凶とことばは本覚院の星祭の案内書、厄年は吉凶表によります。</p>
+        <p class="hyo-cap">年齢は数え年（あけての年齢）。本覚院の星祭の案内書「アケテの年（あたり星）の吉凶」の数え年を、生まれ年に置きかえたものです。</p>
       </div>
     </details>
     <p class="toshi rv">このほかに、生まれた年の干支で一生かわらない「本命星（ほんみょうしょう）」があり、北斗七星の七つの星のいずれかにあたります。上でしらべると、あわせて表示されます。</p>
@@ -703,9 +695,6 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
     { n:'木曜星', y:'もくようしょう', k:'大吉', g:2, t:'此星に当る人は春に遇いて木の芽を出すが如く、何事を始めてもよし。但し油断すべからず。' }
   ];
   var MARK = ['●','◐','○'];
-  // 厄年（数え年）：吉凶表による。61歳以上は男女とも
-  var YM = [25,42], YF = [19,33,37], YB = [61,70,77,80,88,90,99];
-  function yakuOf(n) { return YB.indexOf(n) > -1 ? { c:'yb', l:'厄年 男女' } : YM.indexOf(n) > -1 ? { c:'ym', l:'男厄' } : YF.indexOf(n) > -1 ? { c:'yf', l:'女厄' } : null; }
   // 本覚院の案内書の表の並び（数え年1歳から 羅喉・土・水・金・日・火・計都・月・木）。男女の区別はしない
   var now = new Date(), T = now.getFullYear() + ((now.getMonth() > 1 || (now.getMonth() === 1 && now.getDate() > 3)) ? 1 : 0);
   function era(y) { var n; if (y >= 2019) { n = y - 2018; return '令和' + (n === 1 ? '元' : n); } if (y >= 1989) { n = y - 1988; return '平成' + (n === 1 ? '元' : n); } if (y >= 1926) { n = y - 1925; return '昭和' + (n === 1 ? '元' : n); } return '大正' + (y - 1911); }
@@ -728,12 +717,11 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
     });
     // 早見表
     var tb = document.getElementById('hayami'), rows = '';
-    document.getElementById('hyoTitle').textContent = era(T) + '年 吉凶表';
+    document.getElementById('hyoTitle').textContent = era(T) + '年（' + T + '年）節分からの あたり星早見表';
     KUYO.forEach(function (s, i) {
       var a = '';
-      for (var n = i + 1; n <= 99; n += 9) {
-        var y = yakuOf(n), cls = y ? ' class="' + y.c + '"' : '';
-        a += '<span' + cls + '>' + (y ? '<i>' + y.l + '</i>' : '') + '<b>' + n + '</b><small>' + era(T - n + 1) + '年生</small></span>';
+      for (var n = i + 1; n <= 100; n += 9) {
+        a += '<span><small>' + era(T - n + 1) + '年生</small><b>' + n + '<em>歳</em></b></span>';
       }
       rows += '<div class="hyo-row' + (s.g === 0 ? ' dk' : '') + '"><div class="hyo-st"><b>' + MARK[s.g] + ' ' + s.n + '</b><small>' + s.k + '</small><p>' + s.t + '</p></div><div class="hyo-ages">' + a + '</div></div>';
     });
@@ -761,7 +749,6 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
         '<p class="yomi">' + s.y + '　／　' + 'あけての年齢　数え年 ' + kazoe + '歳</p>' +
         '<p class="oshie"><small>本覚院の案内書より</small>' + s.t + '</p>' +
         '<p class="msg">' + (s.g === 0 ? '星まわりのきびしい年こそ、節分にあたり星をおまつりし、災難をまぬがれるようお祈りいたします。' : s.g === 2 ? '善い年は、いっそう善くなるように。節分にあたり星をおまつりし、お祈りいたします。' : '一年を無事に過ごせるよう、節分にあたり星をおまつりし、お祈りいたします。') + '</p>' +
-        (yakuOf(kazoe) ? '<p class="yaku">数え年' + kazoe + '歳は、' + (yakuOf(kazoe).c === 'yb' ? '男女ともに' : yakuOf(kazoe).c === 'ym' ? '男性の' : '女性の') + '厄年にあたります。</p>' : '') +
         '<p class="honmyo">本命星（一生の星）は ' + hm.n + '（' + hm.y + '）・' + ETO[e] + '年の星です。</p>' +
         '<a class="btn sm go" href="#moushikomi"><b>この星をおまつりする</b></a>';
       ringS.forEach(function (g, j) { g.classList.add(j === i ? 'hit' : 'dim'); });
