@@ -970,6 +970,8 @@ html.motion .lantern.on:not(.lit) .lt-hint{opacity:1;}
 .news-years button.is-current{color:var(--gold-d);}
 .news-years button.is-current::after{content:'';position:absolute;left:50%;bottom:8px;width:14px;height:1px;background:var(--gold-d);transform:translateX(-50%);}
 @media(hover:hover){.news-years button:hover{color:var(--gold-d);}}
+/* スマホ：1行6つにして、最後の段に1つだけ残らないように（6＋5） */
+@media(max-width:768px){.news-years{gap:2px 0;}.news-years button{min-width:0;flex:0 0 calc(100% / 6);padding:0;font-size:15px;letter-spacing:.02em;}}
 @media(max-width:768px){.news-pager{gap:0;row-gap:8px;}.news-pager .pg{min-width:44px;}.pg-next{flex-basis:100%;margin:6px 0 0;border-bottom:0;text-align:center;}.pg-next span{border-bottom:1px solid var(--gold);padding-bottom:4px;}}
 
 /* ══ デモ：副住職のお勤めの声（控えめな文字のボタン） ══ */
