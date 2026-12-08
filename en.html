@@ -1128,7 +1128,7 @@ html:not(.motion) .stars i{opacity:.6;transform:none;}
   .night .moment .m-after.m-big{width:auto !important;margin:36px calc(-1*var(--gut)) 0 !important;}
   .night .moment .m-after.m-big img{aspect-ratio:16/9 !important;}
   .night .moment figure.duo img{aspect-ratio:3/4 !important;}
-  .night .moment.m-cine>figure img{aspect-ratio:4/5;}
+  .night .moment.m-cine>figure img{aspect-ratio:3/2;}
   .night .moment.nofig>div.rv{padding-top:0;text-align:left;}
 }
 /* PC：12列の見開き。主役の写真＋文字（写真の下端にそろえる）＋脇役の写真（重ねて下へずらす） */
@@ -1156,6 +1156,9 @@ html:not(.motion) .stars i{opacity:.6;transform:none;}
   .night .moment.m-cine>figure::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,7,9,.78),rgba(12,7,9,.35) 45%,rgba(12,7,9,0) 70%);pointer-events:none;}
   .night .moment.m-cine>figure{position:relative;}
   .night .moment.m-cine>div.rv{position:absolute;left:max(56px,calc(50vw - 600px));bottom:56px;max-width:30em;z-index:2;}
+  /* 夜の参道：左の「本覺院」の石柱が見えるよう、文字は右に */
+  .night .moment.m-cine>figure::after{background:linear-gradient(270deg,rgba(12,7,9,.78),rgba(12,7,9,.35) 45%,rgba(12,7,9,0) 70%);}
+  .night .moment.m-cine>div.rv{left:auto;right:max(56px,calc(50vw - 600px));}
   .night .moment.nofig{display:block !important;max-width:34em !important;margin-left:auto !important;margin-right:auto !important;text-align:center;}
   .night .moment:has(.m-after:not(.m-big))>div.rv{align-self:start;padding-top:12px;}
   .night .moment .m-after:not(.m-big){margin-top:-150px !important;}
@@ -1728,7 +1731,7 @@ html,body{overflow-x:clip;}
         </div>
       </article>
       <article class="moment m-cine">
-        <figure class="rv-img"><img src="images/photos/sando-yoru.webp" srcset="images/photos/sando-yoru-960.webp 960w, images/photos/sando-yoru.webp 1392w" sizes="(max-width: 899px) 100vw, 60vw" alt="The stone-paved approach at night after snowfall, softly lit, with the stone pillar carved “Hongakuin”" width="1600" height="1200" loading="lazy"></figure>
+        <figure class="rv-img"><img src="images/photos/sando-yoru.webp" srcset="images/photos/sando-yoru-960.webp 960w, images/photos/sando-yoru.webp 1566w" sizes="(max-width: 899px) 100vw, 60vw" alt="The stone-paved approach at night after snowfall, softly lit, with the stone pillar carved “Hongakuin”" width="1566" height="1044" loading="lazy"></figure>
         <div class="rv">
           <p class="m-time"><b>Night</b></p>
           <h3 class="m-title">Mountain silence</h3>
