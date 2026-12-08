@@ -279,7 +279,7 @@ html.intro.motion .hero-mon{animation-delay:1s;} html.intro.motion .hero-name{an
 .notice p{font-size:15px;line-height:1.7;letter-spacing:.06em;flex:1;min-width:0;}
 .notice .go{flex:none;font-size:14px;letter-spacing:.1em;color:var(--gold-l);white-space:nowrap;}
 .notice:hover p{text-decoration:underline;text-decoration-color:var(--gold-l);text-underline-offset:5px;}
-.hoshi-bn{position:relative;display:block;overflow:hidden;background:var(--ink);color:var(--washi);}.hoshi-bn img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform 1.2s var(--ease);}.hoshi-bn:hover img{transform:scale(1.03);}.hoshi-bn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,12,21,.15) 0%,rgba(21,12,21,.35) 45%,rgba(21,12,21,.88) 100%);}.hoshi-bn-t{position:absolute;z-index:1;top:24px;right:22px;writing-mode:vertical-rl;font-family:var(--mincho);line-height:1;}.hoshi-bn-t>span{display:block;margin-left:14px;}.hoshi-bn-t .st{font-size:13px;letter-spacing:.3em;color:var(--gold-l);}.hoshi-bn-t .tt{font-size:38px;letter-spacing:.3em;font-weight:500;}.hoshi-bn-t .ft{font-size:14px;letter-spacing:.2em;line-height:1.9;margin-top:52px;}.hoshi-bn-t .ft b{font-weight:500;color:var(--gold-l);}.hoshi-bn-go{position:absolute;z-index:1;left:20px;bottom:18px;font-family:var(--mincho);font-size:14px;letter-spacing:.12em;border-bottom:1px solid var(--gold-l);padding-bottom:4px;}@media(min-width:900px){.hoshi-bn img{aspect-ratio:21/8;}.hoshi-bn-t{top:48px;right:9%;}.hoshi-bn-t>span{margin-left:22px;}.hoshi-bn-t .tt{font-size:56px;}.hoshi-bn-t .st,.hoshi-bn-t .ft{font-size:16px;}.hoshi-bn-go{left:auto;right:9%;bottom:40px;font-size:16px;}}
+.hoshi-bn{position:relative;display:block;overflow:hidden;background:var(--ink);color:var(--washi);}.hoshi-bn img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/11;transition:transform 1.2s var(--ease);}.hoshi-bn:hover img{transform:scale(1.03);}.hoshi-bn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,12,21,.15) 0%,rgba(21,12,21,.35) 45%,rgba(21,12,21,.88) 100%);}.hoshi-bn-t{position:absolute;z-index:1;top:24px;right:22px;writing-mode:vertical-rl;font-family:var(--mincho);line-height:1;}.hoshi-bn-t>span{display:block;margin-left:14px;}.hoshi-bn-t .st{font-size:13px;letter-spacing:.3em;color:var(--gold-l);}.hoshi-bn-t .tt{font-size:38px;letter-spacing:.3em;font-weight:500;}.hoshi-bn-t .ft{font-size:14px;letter-spacing:.2em;line-height:1.9;margin-top:52px;}.hoshi-bn-t .ft b{font-weight:500;color:var(--gold-l);}.hoshi-bn-go{position:absolute;z-index:1;left:20px;bottom:18px;font-family:var(--mincho);font-size:14px;letter-spacing:.12em;border-bottom:1px solid var(--gold-l);padding-bottom:4px;}@media(min-width:900px){.hoshi-bn img{aspect-ratio:21/8;}.hoshi-bn-t{top:48px;right:9%;}.hoshi-bn-t>span{margin-left:22px;}.hoshi-bn-t .tt{font-size:56px;}.hoshi-bn-t .st,.hoshi-bn-t .ft{font-size:16px;}.hoshi-bn-go{left:auto;right:9%;bottom:40px;font-size:16px;}}
 @media(min-width:900px){.notice{padding:14px 40px;gap:24px;justify-content:center;}.notice p{flex:0 1 auto;font-size:16px;}}
 
 /* ══ 章（セクション）共通 ══ */
@@ -1181,13 +1181,13 @@ html,body{overflow-x:clip;}
   <span class="go" aria-hidden="true">新着へ</span>
 </a>
 
-<!-- 星まつりバナー（2027年2月4日から自動で消える。来年は日付と文言を直して使い回す） -->
+<!-- 星まつりバナー（出ている間は上の「お知らせ」の帯を隠す。2027年2月4日から自動で消えて、帯が戻る。来年は日付と文言を直して使い回す） -->
 <a class="hoshi-bn" href="hoshimatsuri.html" data-until="2027-02-04" aria-label="節分の星まつり　お申し込み受付中（1月末まで）　ご案内・お申し込みへ">
   <img src="images/photos/hoshi-goma.webp" srcset="images/photos/hoshi-goma-960.webp 960w, images/photos/hoshi-goma.webp 1140w" sizes="100vw" alt="" width="1140" height="717" loading="lazy">
   <span class="hoshi-bn-t" aria-hidden="true"><span class="st">節分 二月三日</span><span class="tt">星まつり</span><span class="ft">お申し込み受付中<br><b>一月末まで</b></span></span>
   <span class="hoshi-bn-go" aria-hidden="true">ご案内・お申し込み →</span>
 </a>
-<script>(function(){var e=document.querySelector('.hoshi-bn');if(e&&new Date()>=new Date(e.dataset.until+'T00:00:00+09:00'))e.remove();})();</script>
+<script>(function(){var e=document.querySelector('.hoshi-bn');if(!e)return;if(new Date()>=new Date(e.dataset.until+'T00:00:00+09:00'))e.remove();else{var n=document.querySelector('a.notice');if(n)n.style.display='none';}})();</script>
 
 <nav class="sidx" aria-label="このページの目次">
   <ol>
