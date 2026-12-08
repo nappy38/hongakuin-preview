@@ -1613,7 +1613,7 @@ document.querySelector('.news-cards').addEventListener('keydown', function (e) {
 
 const NEWS_PER_PAGE = 5;       // 1ページ5本＋ページ番号（スマホも同じ）
 const isNewsMobile = () => window.matchMedia('(max-width:768px)').matches;
-function newsPage(p) {
+function newsPage(p, pickY) {
   const list = [...document.querySelectorAll('.news-cards .news-card')];
   let nav = document.getElementById('newsPager');
   if (!nav) {
@@ -1661,10 +1661,10 @@ function newsPage(p) {
   list.forEach(function (c, i) {
     const d = c.querySelector('.news-card-date');
     const y = d ? d.textContent.slice(0, 4) : '';
-    if (y && !years.some(function (o) { return o.y === y; })) years.push({ y: y, page: Math.floor(i / NEWS_PER_PAGE) + 1 });
+    if (y && !years.some(function (o) { return o.y === y; })) years.push({ y: y, page: Math.floor(i / NEWS_PER_PAGE) + 1, idx: i });
   });
   if (years.length > 1) {
-    const curY = (list[(p - 1) * NEWS_PER_PAGE].querySelector('.news-card-date') || {}).textContent || '';
+    const curY = pickY || (list[(p - 1) * NEWS_PER_PAGE].querySelector('.news-card-date') || {}).textContent || '';
     const yr = document.createElement('div');
     yr.className = 'news-years';
     yr.innerHTML = '<span class="ny-k">年で探す</span>';
@@ -1672,7 +1672,8 @@ function newsPage(p) {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = o.y;
       if (curY.slice(0, 4) === o.y) { b.className = 'is-current'; b.setAttribute('aria-current', 'true'); }
-      b.onclick = function () { newsPage(o.page); document.getElementById('news').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); };
+      // その年の最初の記事まで、まっすぐ連れていく（ページの途中から始まる年もあるため）
+      b.onclick = function () { newsPage(o.page, o.y); list[o.idx].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); };
       yr.appendChild(b);
     });
     nav.appendChild(yr);
