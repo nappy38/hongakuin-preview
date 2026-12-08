@@ -964,6 +964,12 @@ html.motion .lantern.on:not(.lit) .lt-hint{opacity:1;}
 
 .pg-next{margin-left:18px;min-height:44px;padding:0 4px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold-d);font-family:inherit;font-size:15px;letter-spacing:.12em;cursor:pointer;}
 .pg-next:hover{color:var(--sumi);}
+.news-years{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 2px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);}
+.news-years .ny-k{flex-basis:100%;text-align:center;font-size:13px;letter-spacing:.3em;color:var(--gold-d);margin-bottom:6px;}
+.news-years button{min-width:64px;min-height:44px;padding:0 6px;background:none;border:0;font-family:var(--latin);font-size:16px;letter-spacing:.06em;color:var(--sumi);cursor:pointer;position:relative;font-variant-numeric:lining-nums;}
+.news-years button.is-current{color:var(--gold-d);}
+.news-years button.is-current::after{content:'';position:absolute;left:50%;bottom:8px;width:14px;height:1px;background:var(--gold-d);transform:translateX(-50%);}
+@media(hover:hover){.news-years button:hover{color:var(--gold-d);}}
 @media(max-width:768px){.news-pager{gap:0;row-gap:8px;}.news-pager .pg{min-width:44px;}.pg-next{flex-basis:100%;margin:6px 0 0;border-bottom:0;text-align:center;}.pg-next span{border-bottom:1px solid var(--gold);padding-bottom:4px;}}
 
 /* ══ デモ：副住職のお勤めの声（控えめな文字のボタン） ══ */
@@ -1649,6 +1655,27 @@ function newsPage(p) {
     nx.type = 'button'; nx.className = 'pg-next'; nx.innerHTML = '<span>過去の記事を見る →</span>';
     nx.onclick = function () { newsPage(p + 1); document.getElementById('news').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); };
     nav.appendChild(nx);
+  }
+  // 年で探す：その年のいちばん新しい記事のページへ
+  const years = [];
+  list.forEach(function (c, i) {
+    const d = c.querySelector('.news-card-date');
+    const y = d ? d.textContent.slice(0, 4) : '';
+    if (y && !years.some(function (o) { return o.y === y; })) years.push({ y: y, page: Math.floor(i / NEWS_PER_PAGE) + 1 });
+  });
+  if (years.length > 1) {
+    const curY = (list[(p - 1) * NEWS_PER_PAGE].querySelector('.news-card-date') || {}).textContent || '';
+    const yr = document.createElement('div');
+    yr.className = 'news-years';
+    yr.innerHTML = '<span class="ny-k">年で探す</span>';
+    years.forEach(function (o) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = o.y;
+      if (curY.slice(0, 4) === o.y) { b.className = 'is-current'; b.setAttribute('aria-current', 'true'); }
+      b.onclick = function () { newsPage(o.page); document.getElementById('news').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); };
+      yr.appendChild(b);
+    });
+    nav.appendChild(yr);
   }
 }
 window.matchMedia('(max-width:768px)').addEventListener('change', function () { newsPage(1); });
