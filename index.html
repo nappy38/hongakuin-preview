@@ -1673,7 +1673,7 @@ function newsPage(p, pickY) {
       b.type = 'button'; b.textContent = o.y;
       if (curY.slice(0, 4) === o.y) { b.className = 'is-current'; b.setAttribute('aria-current', 'true'); }
       // その年の最初の記事まで、まっすぐ連れていく（ページの途中から始まる年もあるため）
-      b.onclick = function () { newsPage(o.page, o.y); list[o.idx].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); };
+      b.onclick = function () { newsPage(o.page, o.y); list[o.idx].scrollIntoView({ block: 'center' }); };
       yr.appendChild(b);
     });
     nav.appendChild(yr);
