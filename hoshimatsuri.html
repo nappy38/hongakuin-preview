@@ -532,7 +532,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
         <label class="sr" for="calcY">生まれた年</label>
         <select id="calcY"><option value="">生まれた年を選んでください</option></select>
         <div class="ans" id="ans" aria-live="polite"><p class="wait">生まれた年を選ぶと、ここにあなたの星があらわれます。</p></div>
-        <p class="note">数え年は、生まれた年を1歳とし、お正月ごとに1歳ずつ加える数え方です。星の吉凶とことばは、本覚院の星祭の案内書「アケテの年（あたり星）の吉凶」によります。本命星は、1月1日〜節分の日にお生まれの方は前年の干支の星になります。</p>
+        <p class="note">数え年は、生まれた年を1歳とし、お正月ごとに1歳ずつ加える数え方です。本命星は、1月1日〜節分の日にお生まれの方は前年の干支の星になります。</p>
       </div>
       <div class="ring rv d1">
         <svg viewBox="0 0 520 470" role="img" aria-label="九曜星の輪。九つのあたり星が数え年で順にめぐる">
@@ -551,7 +551,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
         <p class="hyo-key"><span class="c dk">大凶の星（羅喉・火・計都）</span></p>
         <div class="hyo-wrap"><table class="hyo-t" id="hayami"><caption>上：生まれ年　下：数え年</caption><thead></thead><tbody></tbody></table></div>
         <div class="hyo-kotoba" id="hyoKotoba"></div>
-        <p class="hyo-cap">年齢は数え年（あけての年齢）。本覚院の星祭の案内書「アケテの年（あたり星）の吉凶」の数え年を、生まれ年に置きかえたものです。</p>
+        <p class="hyo-cap">年齢は数え年（あけての年齢）です。</p>
       </div>
     </details>
     <p class="toshi rv">このほかに、生まれた年の干支で一生かわらない「本命星（ほんみょうしょう）」があり、北斗七星の七つの星のいずれかにあたります。上でしらべると、あわせて表示されます。</p>
@@ -768,7 +768,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
       ans.innerHTML = '<p class="you">' + T + '年 節分からの あなたのあたり星</p>' +
         '<p class="name">' + s.n + '<span class="kichi' + (s.g === 0 ? ' kyo' : '') + '">' + MARK[s.g] + ' ' + s.k + '</span></p>' +
         '<p class="yomi">' + s.y + '　／　' + 'あけての年齢　数え年 ' + kazoe + '歳</p>' +
-        '<p class="oshie"><small>本覚院の案内書より</small>' + s.t + '</p>' +
+        '<p class="oshie">' + s.t + '</p>' +
         '<p class="msg">' + (s.g === 0 ? '星まわりのきびしい年こそ、節分にあたり星をおまつりし、災難をまぬがれるようお祈りいたします。' : s.g === 2 ? '善い年は、いっそう善くなるように。節分にあたり星をおまつりし、お祈りいたします。' : '一年を無事に過ごせるよう、節分にあたり星をおまつりし、お祈りいたします。') + '</p>' +
         '<p class="honmyo">本命星（一生の星）は ' + hm.n + '（' + hm.y + '）・' + ETO[e] + '年の星です。</p>' +
         '<a class="btn sm go" href="#moushikomi"><b>この星をおまつりする</b></a>';
