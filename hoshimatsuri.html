@@ -168,14 +168,14 @@ main,header,footer{position:relative;z-index:1}
 .hero-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
 .dipper{width:min(440px,84vw);height:auto;overflow:visible}
 .dipper .ten{opacity:0;transform-box:view-box;transform-origin:394px 90px}
-html.go .dipper .ten{animation:fade 3s ease 3.2s forwards}
+html.go .dipper .ten{animation:fade 2s ease 1.4s forwards}
 .dipper .ten .mawari{animation:tenkai 600s linear infinite;transform-box:view-box;transform-origin:394px 90px}
 @keyframes tenkai{to{transform:rotate(-360deg)}}
 .dipper .ten circle.wa{fill:none;stroke:var(--gold);stroke-width:.5;opacity:.32}
 .dipper .ten circle.yo{fill:var(--gold-2);opacity:.55}
 .dipper .ten line{stroke:var(--gold);stroke-width:.6;opacity:.4}
 .dipper .shikyoku{stroke:var(--gold);stroke-width:.7;stroke-dasharray:2 5;opacity:0}
-html.go .dipper .shikyoku{animation:fade2 2s ease 3s forwards}
+html.go .dipper .shikyoku{animation:fade2 1.6s ease 1.2s forwards}
 @keyframes fade2{to{opacity:.45}}
 .dipper .pole circle.core{fill:#fff}
 .dipper .ln{fill:none;stroke:var(--gold);stroke-width:.9;stroke-linecap:round;opacity:.65;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
@@ -183,10 +183,10 @@ html.go .dipper .shikyoku{animation:fade2 2s ease 3s forwards}
 .dipper .st circle.glow{fill:url(#starGlow)}
 .dipper .st{opacity:0;transform-box:fill-box;transform-origin:center}
 .dipper .nm{font-size:11px;fill:var(--gold-2);letter-spacing:.2em;opacity:0;writing-mode:vertical-rl}
-html.go .dipper .st{animation:starIn 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.32s + .3s)}
-html.go .dipper .ln{animation:draw 1.2s ease forwards;animation-delay:calc(var(--i)*.32s + .6s)}
-html.go .dipper .nm{animation:fade 1.6s ease forwards;animation-delay:calc(var(--i)*.32s + 1s)}
-html.go .dipper .st .glow{animation:twinkle 4s ease-in-out infinite;animation-delay:calc(var(--i)*.7s + 3s)}
+html.go .dipper .st{animation:starIn 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.16s + .1s)}
+html.go .dipper .ln{animation:draw 1.2s ease forwards;animation-delay:calc(var(--i)*.16s + .25s)}
+html.go .dipper .nm{animation:fade 1.6s ease forwards;animation-delay:calc(var(--i)*.16s + .5s)}
+html.go .dipper .st .glow{animation:twinkle 4s ease-in-out infinite;animation-delay:calc(var(--i)*.7s + 1.6s)}
 @keyframes starIn{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:.8}}
@@ -194,20 +194,20 @@ html.go .dipper .st .glow{animation:twinkle 4s ease-in-out infinite;animation-de
 .hero h1{font-weight:500;font-size:clamp(54px,11vw,104px);letter-spacing:.32em;line-height:1;margin-right:-.32em;
   background:linear-gradient(180deg,#fff 0%,var(--gold-2) 55%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 28px rgba(241,220,174,.25));opacity:0;transform:translateY(14px)}
-html.go .hero h1{animation:rise 2s cubic-bezier(.2,.7,.2,1) 2.6s forwards}
+html.go .hero h1{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) .8s forwards}
 .hero .sub{font-size:clamp(13px,1.6vw,15px);letter-spacing:.42em;color:var(--mist);opacity:0}
 .hero .date{display:flex;align-items:center;gap:18px;font-size:clamp(15px,2vw,18px);letter-spacing:.3em;color:var(--gold-2);opacity:0}
 .hero .date::before,.hero .date::after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .hero .date::after{transform:scaleX(-1)}
 @media(max-width:520px){.hero .date{white-space:nowrap;letter-spacing:.14em;gap:12px;font-size:14px}.hero .date::before,.hero .date::after{width:26px}}
-html.go .hero .sub{animation:fadeIn 2s ease 3.4s forwards}
-html.go .hero .date{animation:fadeIn 2s ease 3.8s forwards}
+html.go .hero .sub{animation:fadeIn 1.2s ease 1.3s forwards}
+html.go .hero .date{animation:fadeIn 1.2s ease 1.5s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes fadeIn{to{opacity:1}}
 .cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;color:var(--mist);
   display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
 .cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2.6s ease-in-out infinite}
-html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
+html.go .cue{animation:fadeIn 1s ease 2.2s forwards}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* 共通の章 */
@@ -417,7 +417,8 @@ html.go .cue{animation:fadeIn 1.5s ease 4.6s forwards}
 .hoho span{font-size:14px;color:var(--mist);letter-spacing:.06em}
 .insatsu{text-align:center;margin:-18px 0 48px;font-size:15px;color:var(--mist);letter-spacing:.08em}
 .insatsu a{text-decoration:none;border-bottom:1px solid rgba(212,180,122,.5);padding-bottom:3px}
-.insatsu b{font-weight:500;color:var(--gold-2);margin-left:.6em}
+.insatsu b{font-weight:500;color:var(--gold-2);display:inline-block;margin-top:6px}.insatsu a{display:inline-block;line-height:1.8}
+@media(max-width:520px){.ch{padding-top:72px;padding-bottom:72px}.hayami summary{padding:18px 16px;letter-spacing:.12em;font-size:15px;line-height:1.8}.hyo-t td small{font-size:11px}.hyo-t td{font-size:12.5px;letter-spacing:-.02em}#moushikomi .lead{text-align:left;font-size:15px;letter-spacing:.04em}#hyoTitle{display:block}}
 .hoho em{font-style:normal;font-size:14px;color:var(--star);letter-spacing:.04em;margin-top:4px;word-break:break-all}
 .hoho-m{background:linear-gradient(180deg,rgba(241,220,174,.14),rgba(212,180,122,.04))}
 .hoho-t{border-color:rgba(212,180,122,.5)!important}
@@ -624,7 +625,7 @@ footer nav a{border-bottom:1px solid transparent}footer nav a:hover{border-color
       <a class="hoho-m js-mail" href="#moushikomi"><small>おすすめ</small><b>メールで申し込む</b><span>書く欄の見本が入ったメールが開きます</span><em class="js-addr"></em></a>
       <a class="hoho-t" href="tel:0736562711"><small>お電話で</small><b>0736-56-2711</b><span>受付 9:00〜17:00　申込書をお送りします</span></a>
     </div>
-    <p class="insatsu rv"><a href="hoshimatsuri-moushikomi.html">FAX・郵送でお申し込みの方は<b>申込書を印刷する →</b></a><br><span style="font-size:14px">FAX：0736-56-2784</span></p>
+    <p class="insatsu rv"><a href="hoshimatsuri-moushikomi.html">FAX・郵送でお申し込みの方は<br><b>申込書を印刷する →</b></a><br><span style="font-size:14px">FAX：0736-56-2784</span></p>
     <ol class="road" id="road">
       <span class="fill" aria-hidden="true"></span>
       <li><p class="n">一</p><h3>メール・FAX・郵送でお申し込み</h3><p>メールの方は、上のボタンから開くメールの見本どおりに、お申込者と、ご祈祷を受ける方お一人ずつの姓名・数え年・ご祈祷の種類をお書きください。FAX・郵送の方は、申込書を印刷してご記入ください。檀信徒の皆さまは、毎年お送りしている申込書でお申し込みいただけます。</p></li>
