@@ -1078,6 +1078,13 @@ html,body{overflow-x:clip;}
   .night .moment.m-sky>div.rv{grid-column:8/span 4;grid-row:2;align-self:center;text-align:left;padding:0;margin:0;max-width:none;}
   .night .moment.m-sky .m-time{justify-content:flex-start;}
 }
+/* 一夜の星空：読み進めるほど星が灯り、「星の下で」で満天に。動きを減らす設定では出さない */
+.sky{display:none;}
+html.sky-on .sky{display:block;position:sticky;top:0;height:100vh;height:100lvh;margin:-24px calc(-1*var(--gut)) -100vh;margin-bottom:-100lvh;pointer-events:none;z-index:0;}
+html.sky-on .sky canvas{display:block;width:100%;height:100%;}
+html.sky-on .ph-yoru::before{display:none;}
+html.sky-on .ph-yoru>.phase-in{position:relative;z-index:1;}
+@media(min-width:900px){html.sky-on .sky{margin:-40px -56px -100vh;margin-bottom:-100lvh;}}
 </style>
 </head>
 
@@ -1375,6 +1382,7 @@ html,body{overflow-x:clip;}
   <div class="dusk" aria-hidden="true"></div>
 
   <div class="phase ph-yoru on-dark" id="yoru">
+    <div class="sky" aria-hidden="true"><canvas></canvas></div>
     <div class="phase-in">
       <p class="phase-k rv"><span class="bx">夜</span></p>
       <article class="moment">
@@ -1798,6 +1806,78 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
     if (go(id, !matchMedia('(prefers-reduced-motion: reduce)').matches)) { e.preventDefault(); history.replaceState(null, '', u.hash); }
   }, true);
   if (location.hash.length > 1) addEventListener('load', function () { go(decodeURIComponent(location.hash.slice(1)), false); });
+})();
+</script>
+<script>
+/* 一夜の星空（スクロールで星が灯る） */
+(function () {
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sec = document.getElementById('yoru'); if (!sec) return;
+  var wrap = sec.querySelector('.sky'), cv = wrap && wrap.querySelector('canvas'); if (!cv || !cv.getContext) return;
+  var goal = sec.querySelector('.m-sky');
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, stars = [], on = false, shot = null, shotDone = false, raf = 0;
+  document.documentElement.classList.add('sky-on');
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function build() {
+    var n = W < 900 ? 150 : 280; stars = [];
+    for (var i = 0; i < n; i++) {
+      var big = Math.random() < .06;
+      stars.push({ x: Math.random(), y: Math.random(), r: big ? rnd(1.1, 1.7) : rnd(.35, 1), t: Math.pow(Math.random(), 1.25) * .92,
+        d: rnd(.15, 1), ph: rnd(0, 6.28), sp: rnd(.6, 1.8), g: Math.random() < .25 });
+    }
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if (!w || !h) return;
+    var rebuild = Math.abs(w - W) > 40;
+    W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (rebuild || !stars.length) build();
+  }
+  function progress() {
+    var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+    var end = goal ? goal.getBoundingClientRect().top - r.top : r.height * .85;
+    return Math.max(0, Math.min(1, (vh * .65 - r.top) / Math.max(end, 1)));
+  }
+  function draw(now) {
+    raf = 0; if (!on) return;
+    var p = progress(), tm = now / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    /* 残照：夜のはじめだけ、画面の下に夕焼けの名残り */
+    var glow = Math.max(0, 1 - p / .28);
+    if (glow > 0) {
+      var gr = ctx.createLinearGradient(0, H, 0, H * .45);
+      gr.addColorStop(0, 'rgba(120,70,60,' + (.32 * glow) + ')'); gr.addColorStop(1, 'rgba(120,70,60,0)');
+      ctx.fillStyle = gr; ctx.fillRect(0, H * .45, W, H * .55);
+    }
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], a = (p - s.t) / .07; if (a <= 0) continue; if (a > 1) a = 1;
+      a *= .72 + .28 * Math.sin(tm * s.sp + s.ph);
+      var y = ((s.y - p * .18 * s.d) % 1 + 1) % 1 * H;
+      ctx.globalAlpha = a; ctx.fillStyle = s.g ? '#f1dfb4' : '#f3ece1';
+      ctx.beginPath(); ctx.arc(s.x * W, y, s.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    /* 満天になったとき、一度だけ流れ星 */
+    if (!shotDone && p > .97) { shotDone = true; shot = { t0: now, x: rnd(.55, .85) * W, y: rnd(.08, .22) * H }; }
+    if (shot) {
+      var k = (now - shot.t0) / 1100;
+      if (k >= 1) shot = null; else {
+        var len = Math.min(W, H) * .32, hx = shot.x - k * len * 1.4, hy = shot.y + k * len * .55;
+        var lg = ctx.createLinearGradient(hx, hy, hx + len * .5, hy - len * .2);
+        var fa = Math.sin(k * Math.PI);
+        lg.addColorStop(0, 'rgba(243,236,225,' + (.85 * fa) + ')'); lg.addColorStop(1, 'rgba(243,236,225,0)');
+        ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + len * .5, hy - len * .2); ctx.stroke();
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  function start() { if (!raf) raf = requestAnimationFrame(draw); }
+  size();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) { size(); start(); } }, { rootMargin: '100px 0px' }).observe(sec);
+  } else { on = true; start(); }
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
 })();
 </script>
 </body>
