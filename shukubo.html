@@ -1839,8 +1839,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
     var end = goal ? goal.getBoundingClientRect().top - r.top : r.height * .85;
     return Math.max(0, Math.min(1, (vh * .65 - r.top) / Math.max(end, 1)));
   }
-  function draw(now) {
-    raf = 0; if (!on) return;
+  function render(now) {
     var p = progress(), tm = now / 1000;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     /* 残照：夜のはじめだけ、画面の下に夕焼けの名残り */
@@ -1870,12 +1869,13 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
         ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + len * .5, hy - len * .2); ctx.stroke();
       }
     }
-    raf = requestAnimationFrame(draw);
   }
+  function draw(now) { raf = 0; if (!on) return; render(now); raf = requestAnimationFrame(draw); }
   function start() { if (!raf) raf = requestAnimationFrame(draw); }
+  addEventListener('scroll', function () { if (on && W) render(performance.now()); }, { passive: true });
   size();
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) { size(); start(); } }, { rootMargin: '100px 0px' }).observe(sec);
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) { size(); render(performance.now()); start(); } }, { rootMargin: '100px 0px' }).observe(sec);
   } else { on = true; start(); }
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
 })();
