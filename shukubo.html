@@ -1892,9 +1892,12 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
 <script>
 /* 星の下で：写真が見えたら流れ星を二つ */
 (function () {
-  var a = document.querySelector('.m-sky'); if (!a || !('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { a.classList.add('fall'); io.disconnect(); } }, { threshold: .55 });
-  io.observe(a.querySelector('figure'));
+  var a = document.querySelector('.m-sky'), fig = a && a.querySelector('figure'); if (!fig) return;
+  function chk() {
+    var r = fig.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.top < vh * .55 && r.bottom > vh * .3) { a.classList.add('fall'); removeEventListener('scroll', chk); }
+  }
+  addEventListener('scroll', chk, { passive: true }); chk();
 })();
 </script>
 </body>
