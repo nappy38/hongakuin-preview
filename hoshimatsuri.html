@@ -454,8 +454,8 @@ html.go .cue{animation:fadeIn 1s ease 2.2s forwards}
 .musubi .bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--night),rgba(5,6,15,.2) 9%,rgba(5,6,15,.5) 50%,rgba(5,6,15,.2) 91%,var(--night))}
 /* スマホ：写真は文字と重ねず、上に一枚まるごと。上下は夜空へ溶かす */
 @media(max-width:899px){
-  .musubi{display:block;min-height:0;padding:24px 22px 96px}
-  .musubi .bg{position:relative;inset:auto;z-index:0;margin:0 -22px 44px}
+  .musubi{display:block;place-items:normal;min-height:0;padding:24px 22px 96px}
+  .musubi .bg{position:relative;inset:auto;z-index:0;justify-self:stretch;margin:0 -22px 44px}
   .musubi .bg::before,.musubi .bg::after{display:none}
   .musubi .bg img{position:static;height:auto;aspect-ratio:1108/1477;object-fit:cover;opacity:1;filter:none;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 86%,transparent)}
 }
