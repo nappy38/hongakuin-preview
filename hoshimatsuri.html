@@ -451,8 +451,14 @@ html.go .cue{animation:fadeIn 1s ease 2.2s forwards}
 /* 写真は切らずに全体を見せ、左右・上下のすき間はぼかした同じ写真で埋める */
 .musubi .bg::before{content:"";position:absolute;inset:-40px;background:url(images/photos/sanmon-hoshi-960.webp) center/cover;filter:blur(28px) brightness(.45);}
 .musubi .bg img{position:relative;object-fit:contain;opacity:.85}
-.musubi .bg::after{z-index:1;background:linear-gradient(var(--night),rgba(5,6,15,.2) 9%,rgba(5,6,15,.5) 50%,rgba(5,6,15,.2) 91%,var(--night))}
-.musubi .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),rgba(5,6,15,.35) 40%,rgba(5,6,15,.6) 75%,var(--night))}
+.musubi .bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--night),rgba(5,6,15,.2) 9%,rgba(5,6,15,.5) 50%,rgba(5,6,15,.2) 91%,var(--night))}
+/* PC：縦長の写真は背景にせず、左に一枚の写真として全体を見せ、右に言葉とボタン */
+@media(min-width:900px){
+  .musubi{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(48px,6vw,104px);min-height:0;padding:140px max(56px,calc(50vw - 620px))}
+  .musubi .bg{position:relative;inset:auto;z-index:0;width:100%;max-width:520px;justify-self:end}
+  .musubi .bg::before,.musubi .bg::after{display:none}
+  .musubi .bg img{position:static;height:auto;aspect-ratio:1108/1477;object-fit:cover;opacity:1;filter:none;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+}
 .musubi h2{font-weight:500;font-size:clamp(28px,5vw,48px);letter-spacing:.24em;line-height:1.8;margin-right:-.24em}
 .musubi .lead{margin-top:26px}
 .btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:20px 46px;border:1px solid var(--gold);
