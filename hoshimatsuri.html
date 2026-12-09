@@ -465,6 +465,8 @@ html.go .cue{animation:fadeIn 1s ease 2.2s forwards}
 .btn:hover small{color:var(--night)}
 .btn.sm{padding:14px 30px}.btn.sm b{font-size:18px;letter-spacing:.16em}
 .musubi .btn{margin-top:46px}
+/* PCのコントラスト設定（ハイコントラスト）で、写真の上の字に白い帯が付くのを防ぐ */
+@media (forced-colors:active){.musubi{forced-color-adjust:none}}
 .hours{margin-top:16px;font-size:14.5px;color:var(--mist);letter-spacing:.16em}
 
 footer{padding:60px 20px 110px;text-align:center;border-top:1px solid var(--line);background:var(--night);font-size:14.5px;color:var(--mist);line-height:2}
