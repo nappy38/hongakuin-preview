@@ -1110,6 +1110,9 @@ html,body{overflow-x:clip;}
 .hero-now-v{display:flex;align-items:baseline;gap:10px;}
 .hero-now-v b{font-weight:400;font-size:14px;letter-spacing:.2em;}
 .hero-now-v time{font-family:var(--latin);font-size:17px;letter-spacing:.14em;font-variant-numeric:tabular-nums lining-nums;}
+.hero-now-w{font-size:13.5px;letter-spacing:.14em;padding-left:12px;border-left:1px solid currentColor;border-color:rgba(255,255,255,.4);}
+.hero-now-w[hidden]{display:none;}
+@media(min-width:900px){.hero-now-w{border-color:rgba(0,0,0,.25);}}
 .hero-now-v b::after{content:'';display:inline-block;width:18px;height:1px;background:currentColor;opacity:.5;vertical-align:middle;margin-left:10px;}
 html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards;}
 @media(min-width:900px){.hero-now{margin-top:34px;text-shadow:none;color:var(--sumi);}html.motion .hero-now{animation-delay:1.5s;}}
@@ -1179,7 +1182,7 @@ html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards;
       <img class="hero-mon hero-mon-white" src="images/mon-white.png" alt="" width="400" height="400">
       <h1 class="hero-name"><span class="bx"><span class="hero-name-sub">高野山 別格本山</span><span class="hero-name-main"><span class="vh">本覚院</span><img class="sho sho-w" src="images/hongakuin-sho-white.webp" alt="" width="282" height="799" aria-hidden="true"><img class="sho sho-k" src="images/hongakuin-sho-ink.webp" alt="" width="282" height="799" aria-hidden="true"></span></span></h1>
       <span class="hero-name-en" lang="en">Koyasan<br>Hongakuin</span>
-      <p class="hero-now" id="heroNow" hidden><span class="hero-now-k">いまの高野山</span><span class="hero-now-v"><b id="heroNowP"></b><time id="heroNowT"></time></span></p>
+      <p class="hero-now" id="heroNow" hidden><span class="hero-now-k">いまの高野山</span><span class="hero-now-v"><b id="heroNowP"></b><time id="heroNowT"></time><span class="hero-now-w" id="heroNowW" hidden></span></span></p>
     </div>
     <nav class="hero-nav" aria-label="メインメニュー（トップ）">
       <a href="about.html">本覚院について</a>
@@ -1224,6 +1227,15 @@ html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards;
     p.textContent = hh >= 4 && hh < 10 ? '朝' : hh >= 10 && hh < 16 ? '昼' : hh >= 16 && hh < 19 ? '夕' : '夜';
   }
   tick(); box.hidden = false;
+  /* 天気と気温：本覚院のサーバー経由（weather.php）。取れなければ出さない */
+  if (window.fetch && location.protocol !== 'file:') {
+    fetch('weather.php', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || typeof j.t !== 'number') return;
+      var el = document.getElementById('heroNowW');
+      el.textContent = (j.t < 0 ? '−' + (-j.t) : j.t) + '℃ ' + j.w;
+      el.hidden = false;
+    }).catch(function () {});
+  }
   setTimeout(function () { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
 })();
 </script>
