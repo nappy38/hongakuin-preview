@@ -1425,6 +1425,47 @@ html,body{overflow-x:clip;}
   .night .moment.m-sky>div.rv{grid-column:8/span 4;grid-row:2;align-self:center;text-align:left;padding:0;margin:0;max-width:none;}
   .night .moment.m-sky .m-time{justify-content:flex-start;}
 }
+/* Kōyasan intro / Three ways / trade (English narrative) */
+.mtn{padding:80px var(--gut) 8px;}
+.mtn-in{max-width:40em;margin:0 auto;}
+.mtn-h{font-family:var(--display-en);font-weight:500;font-size:34px;line-height:1.15;color:var(--sumi);margin:8px 0 24px;}
+.mtn-tx p{font-size:16.5px;line-height:1.85;color:var(--text-2);}
+.mtn-tx p+p{margin-top:1.1em;}
+.mtn-tx .mtn-last{font-family:var(--display-en);font-style:italic;font-size:21px;line-height:1.5;color:var(--sumi);margin-top:1.6em;padding-left:18px;border-left:1px solid var(--gold);}
+.only-lead{font-size:16.5px;line-height:1.8;color:var(--text-2);margin:-12px 0 28px;max-width:34em;}
+.only-n{letter-spacing:.14em !important;}
+.only-guest{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;margin-top:28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:inherit;}
+.og-img{display:block;width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--ink);}
+.og-img img{width:100%;height:100%;object-fit:cover;}
+.og-tx{display:flex;flex-direction:column;gap:3px;}
+.og-tx b{font-family:var(--display-en);font-weight:500;font-size:19px;color:var(--sumi);}
+.og-tx span{font-size:14.5px;line-height:1.6;color:var(--text-2);}
+.og-tx em{font-style:normal;font-size:14px;color:var(--gold-d);}
+.trade{padding:72px var(--gut);background:var(--washi);}
+.trade-in{max-width:46em;margin:0 auto;}
+.trade-h{font-family:var(--display-en);font-weight:500;font-size:28px;color:var(--sumi);margin:6px 0 12px;}
+.trade-lead{font-size:15.5px;line-height:1.75;color:var(--text-2);margin-bottom:24px;}
+.trade-dl>div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.65;}
+.trade-dl>div:last-child{border-bottom:1px solid var(--line);}
+.trade-dl dt{font-family:var(--display-en);font-size:15px;letter-spacing:.06em;color:var(--gold-d);}
+.trade-dl dd{color:var(--sumi);}
+.trade-dl a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:599px){.trade-dl>div{grid-template-columns:1fr;gap:2px;}}
+@media(min-width:900px){
+  .mtn{padding:140px 56px 10px;}
+  .mtn-h{font-size:52px;margin-bottom:36px;}
+  .mtn-tx p{font-size:18px;}
+  .mtn-tx .mtn-last{font-size:26px;}
+  .only{padding-top:110px;}
+  .only-lead{font-size:18px;margin:-28px 0 48px;}
+  .only-tx span{font-size:15.5px;line-height:1.75;}
+  .only-guest{grid-template-columns:80px 1fr;gap:24px;margin-top:48px;padding:24px 0;}
+  .og-img{width:80px;height:80px;}
+  .og-tx{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:16px;}
+  .og-tx span{flex-basis:100%;order:3;font-size:15.5px;}
+  .trade{padding:110px 56px;}
+  .trade-h{font-size:38px;}
+}
 </style>
 </head>
 <body>
@@ -1518,25 +1559,43 @@ html,body{overflow-x:clip;}
   <a class="pb-all" href="en-stay.html">Full Stay guide <span aria-hidden="true">→</span></a>
 </nav>
 
-<!-- Only at Hongakuin: three reasons -->
+<!-- Kōyasan: the mountain, for readers who don't know it yet -->
+<section class="mtn" aria-labelledby="mtn-h">
+  <div class="mtn-in">
+    <p class="only-k rv">Kōyasan</p>
+    <h2 class="mtn-h rv" id="mtn-h">A mountain of prayer</h2>
+    <div class="mtn-tx rv">
+      <p>In 816, the monk Kūkai — known after his death as Kōbō Daishi — was granted a high, forested basin in the mountains south of Osaka. There he founded the center of Shingon, a school of esoteric Buddhism that teaches awakening in this very body, through chant, ritual and contemplation.</p>
+      <p>Twelve centuries later, Kōyasan is still a working monastic town. More than a hundred temples stand among the cedars, and many of them open their doors to travelers for the night. Pilgrims believe Kūkai never died, but remains in eternal meditation in the forest of Okunoin — and every day, monks still carry meals to him.</p>
+      <p class="mtn-last">To stay here is not to visit a temple, but to live by its rhythm for one night.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Three ways to spend your time (= 見る・眺める・聴く on the Japanese top) -->
 <section class="only" aria-labelledby="only-h">
   <div class="only-in">
-    <p class="only-k rv">Only at Hongakuin</p>
-    <h2 class="only-h rv" id="only-h">Three things you won't find anywhere else on the mountain.</h2>
+    <p class="only-k rv">Three ways to spend your time</p>
+    <h2 class="only-h rv" id="only-h">See it. Sit with it. Hear it.</h2>
+    <p class="only-lead rv">At Hongakuin, the temple is not something you look at from outside.</p>
     <ol class="only-list">
       <li class="rv"><a href="#temple">
-        <span class="only-img"><img src="images/photos/teien-mado-3-960.webp" alt="Shigemori Mirei's moss and rock garden, seen through a window" width="960" height="720" loading="lazy"></span>
-        <span class="only-tx"><b class="only-n" aria-hidden="true">I</b><strong>A garden by Shigemori Mirei</strong><span>The great 20th-century garden designer laid out our moss and rock garden. Sleep beside it, and wake to it.</span><em>See the gardens →</em></span>
-      </a></li>
-      <li class="rv"><a href="#dalai">
-        <span class="only-img"><img src="images/photos/dalailama-kinen.webp" alt="Commemorative photo of the 14th Dalai Lama's stay at Hongakuin" width="1000" height="1000" loading="lazy" style="object-position:center 35%"></span>
-        <span class="only-tx"><b class="only-n" aria-hidden="true">II</b><strong>Where the Dalai Lama stayed</strong><span>On November 10, 1980, His Holiness the 14th Dalai Lama spent the night at Hongakuin.</span><em>Read the story →</em></span>
+        <span class="only-img"><img src="images/photos/fusuma-kanoha-960.webp" alt="Gold-leaf sliding doors painted by Kanō-school artists" width="960" height="720" loading="lazy"></span>
+        <span class="only-tx"><b class="only-n" aria-hidden="true">I · See</b><strong>Edo-period art, still vivid after 250 years</strong><span>Look up in the main hall and you will find a ceiling of richly colored panels, painted some 250 years ago. Around you, sliding doors bear the brushwork of the Kanō school — the painters who worked for Japan's shoguns and great temples for some four hundred years. In most places, art like this sits behind glass. Here, you sleep under the same roof.</span><em>See the art →</em></span>
       </a></li>
       <li class="rv"><a href="#temple">
-        <span class="only-img"><img src="images/photos/fusuma-kanoha-960.webp" alt="Gold-leaf sliding doors painted by Kanō-school artists" width="960" height="720" loading="lazy"></span>
-        <span class="only-tx"><b class="only-n" aria-hidden="true">III</b><strong>Art from the Edo period</strong><span>Sliding doors painted by Kanō-school artists, and a ceiling still vivid after 250 years — inside the temple where you sleep.</span><em>See the art →</em></span>
+        <span class="only-img"><img src="images/photos/teien-mado-3-960.webp" alt="Shigemori Mirei's moss and rock garden, seen through a window" width="960" height="720" loading="lazy"></span>
+        <span class="only-tx"><b class="only-n" aria-hidden="true">II · Gaze</b><strong>A garden by Shigemori Mirei</strong><span>Shigemori Mirei (1896–1975) reinvented the Japanese rock garden for the modern age — bold and geometric, yet rooted in Zen tradition. At Hongakuin, his garden of moss and stone is one of five. Walk the corridor and the stones seem to shift as you move. Or simply sit by a window and let the garden change with the light. No one will hurry you.</span><em>See the gardens →</em></span>
+      </a></li>
+      <li class="rv"><a href="#asa-service">
+        <span class="only-img"><img src="images/insta-nenki-960.webp" alt="Monks chanting at the altar of the main hall during the morning service" width="960" height="955" loading="lazy" style="object-position:62% 70%"></span>
+        <span class="only-tx"><b class="only-n" aria-hidden="true">III · Listen</b><strong>Morning prayers, at 6:30</strong><span>Every morning, the monks chant in the main hall. In Shingon Buddhism, sound itself carries prayer, so the voice matters as much as the words. Guests are welcome to sit in, free of charge, and no experience is needed. You don't need to understand the sutras to feel them.</span><em>Listen to the chant →</em></span>
       </a></li>
     </ol>
+    <a class="only-guest rv" href="#dalai">
+      <span class="og-img"><img src="images/photos/dalailama-kinen.webp" alt="" width="1000" height="1000" loading="lazy" style="object-position:center 35%"></span>
+      <span class="og-tx"><b>A guest in 1980</b><span>On November 10, 1980, His Holiness the 14th Dalai Lama spent the night at Hongakuin. His commemorative photograph still hangs in the temple today.</span><em>Read the story →</em></span>
+    </a>
   </div>
 </section>
 
@@ -1760,7 +1819,7 @@ html,body{overflow-x:clip;}
   <div class="phase ph-asa">
     <div class="phase-in">
       <p class="phase-k rv">Morning</p>
-      <article class="moment">
+      <article class="moment" id="asa-service">
         <figure class="rv-img"><img src="images/insta-nenki.webp" srcset="images/insta-nenki-960.webp 960w, images/insta-nenki.webp 1280w" sizes="(max-width: 899px) 100vw, 60vw" alt="A monk chanting before the lamp-lit altar of the main hall" width="1280" height="1273" loading="lazy" style="object-position:center 78%"></figure>
         <div class="rv">
           <p class="m-time"><b>6:30 am</b><small>Morning service</small></p>
@@ -1801,6 +1860,24 @@ html,body{overflow-x:clip;}
     <p class="cta-hours">9:00 am–5:00 pm (Japan time)</p>
     <p class="book-note">Booking directly on our official site gives you the best rate.</p>
     <p class="book-note">Payment by cash or credit card. Cancellation fees are shown on the <a class="ink" href="https://tabichat.com/engine/hotels/hongakuin" target="_blank" rel="noopener">booking page</a>.</p>
+  </div>
+</section>
+
+<!-- For travel professionals and media -->
+<section class="trade" aria-labelledby="trade-h">
+  <div class="trade-in">
+    <p class="only-k">For travel professionals and media</p>
+    <h2 class="trade-h" id="trade-h">Introducing Hongakuin</h2>
+    <p class="trade-lead">Tour operators, travel writers and cultural media are welcome to introduce Hongakuin. Here is what you need at a glance.</p>
+    <dl class="trade-dl">
+      <div><dt>Name</dt><dd>Kōyasan Bekkaku Honzan Hongakuin <span lang="ja">（高野山 別格本山 本覚院）</span></dd></div>
+      <div><dt>Founded</dt><dd>1190 · a special head temple (<i>bekkaku honzan</i>) of Kōyasan Shingon Buddhism</dd></div>
+      <div><dt>Address</dt><dd>618 Kōyasan, Kōya-chō, Ito-gun, Wakayama 648-0211, Japan</dd></div>
+      <div><dt>Stay</dt><dd>Dinner and breakfast (<i>shōjin ryōri</i>) included · morning service at 6:30 am · check-in 3:00 pm / check-out 10:00 am</dd></div>
+      <div><dt>Highlights</dt><dd>Shigemori Mirei garden · Edo-period painted ceiling and Kanō-school sliding doors · a stop on the Kōyasan Seven Lucky Gods pilgrimage · the Dalai Lama's stay in 1980</dd></div>
+      <div><dt>Languages</dt><dd>Simple English spoken</dd></div>
+      <div><dt>Contact</dt><dd><a href="tel:+81736562711">+81-736-56-2711</a> (9:00 am–5:00 pm Japan time)</dd></div>
+    </dl>
   </div>
 </section>
 
