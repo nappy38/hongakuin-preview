@@ -122,7 +122,7 @@ h1,h2,h3,.cap,figcaption,.cta-lead,.ig-lead,.phone-label,.name-title{word-break:
 /* ══ HEADER（index-v3 と同じ。このページは最初から和紙の帯） ══ */
 .hd{position:fixed;inset:0 0 auto 0;z-index:900;height:64px;display:flex;align-items:center;justify-content:space-between;
   padding:0 8px 0 var(--gut);color:var(--sumi);
-  background:rgba(243,236,225,.98);
+  background:rgb(243,236,225);
   border-bottom:1px solid var(--line);}
 .hd-logo{display:flex;align-items:center;gap:10px;min-height:48px;}
 .hd-logo img{width:30px;height:30px;}
@@ -638,7 +638,7 @@ html.motion .en-hero-mark{animation:riseL 1.4s var(--ease) .2s both;}
 @keyframes riseL{from{opacity:.01;transform:translateY(10px);filter:blur(4px);}to{opacity:1;transform:none;filter:blur(0);}}
 
 @keyframes enZoom{from{transform:scale(1.08);}to{transform:scale(1);}}
-.hd{background:rgba(243,236,225,.94);}
+.hd{background:rgb(243,236,225);}
 
 /* YOUR STAY */
 .intro .en-h2{font-family:var(--display-en);font-weight:500;font-size:40px;line-height:1.2;color:var(--sumi);margin-bottom:20px;}
@@ -774,7 +774,7 @@ footer p{letter-spacing:.04em;}
 /* ── 章のしおり（スマホ・タブレット）：いま読んでいる章を上部に出し、押すと章の一覧 ── */
 .shiori{position:fixed;left:0;right:0;top:64px;z-index:880;transform:translateY(-120%);opacity:0;transition:transform .45s var(--ease),opacity .3s;pointer-events:none;}
 body.past-hero .shiori{transform:none;opacity:1;pointer-events:auto;}
-.shiori-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 var(--gut);background:rgba(243,236,225,.99);
+.shiori-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 var(--gut);background:rgb(243,236,225);
   border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.1em;color:var(--sumi);text-align:left;}
 .shiori-btn b{font-weight:500;color:var(--gold-d);min-width:1.2em;}
 .shiori-btn span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1532,7 +1532,7 @@ html,body{overflow-x:clip;}
           <h3 class="m-title">โชจิน เรียวริ</h3>
           <p class="m-mono">ทุกสำรับ ลิ้มรสอย่างตั้งใจ</p>
           <p class="m-text">อาหารมังสวิรัติแบบพุทธของโคยะซัง ไม่ใช้เนื้อสัตว์และปลา เสิร์ฟบนถาดแบบดั้งเดิม บางค่ำคืน อาหารเย็นจะจัดวางหน้าภาพวาดบนฉากปิดทอง</p>
-          <p class="m-note">อาหารเย็นเสิร์ฟให้ผู้เข้าพักทุกท่านพร้อมกันเวลา 18:00 น. ขออภัย เราไม่สามารถจัดอาหารสำหรับผู้แพ้อาหารเป็นรายบุคคลได้</p>
+          <p class="m-note">อาหารเย็นเสิร์ฟให้ผู้เข้าพักทุกท่านพร้อมกันเวลา 18:00 น. ทางวัดไม่สามารถจัดอาหารสำหรับผู้แพ้อาหารเป็นรายบุคคลได้ หากท่านแพ้อาหาร กรุณาโทรแจ้งก่อนทำการจอง (9:00–17:00 น. เวลาญี่ปุ่น) ทางวัดสามารถจัดการเข้าพักแบบไม่รวมอาหารเย็นได้</p>
         </div>
         <figure class="rv-img m-after m-yoko"><img src="images/photos/yuushoku-zen.webp" srcset="images/photos/yuushoku-zen-960.webp 960w, images/photos/yuushoku-zen.webp 1477w" sizes="(max-width: 899px) 100vw, 60vw" alt="อาหารโชจินเรียวริบนถาดสีชาด: เต้าหู้งา เทมปุระ ผักต้ม ข้าวสวย และซุปใส" width="1477" height="1108" loading="lazy"></figure>
       </article>
@@ -1546,7 +1546,7 @@ html,body{overflow-x:clip;}
         </div>
       </article>
       <article class="moment m-cine">
-        <figure class="rv-img"><img src="images/photos/sando-yoru.webp" srcset="images/photos/sando-yoru-960.webp 960w, images/photos/sando-yoru.webp 1566w" sizes="(max-width: 899px) 100vw, 60vw" alt="ทางเดินปูหินยามค่ำคืนหลังหิมะตก มีไฟส่องตามทาง และเสาหินสลักชื่อวัดฮงกากุอิน" width="1566" height="1044" loading="lazy"></figure>
+        <figure class="rv-img"><img src="images/photos/sando-yoru.webp?v=20261208" srcset="images/photos/sando-yoru-960.webp?v=20261208 960w, images/photos/sando-yoru.webp?v=20261208 1566w" sizes="(max-width: 899px) 100vw, 60vw" alt="ทางเดินปูหินยามค่ำคืนหลังหิมะตก มีไฟส่องตามทาง และเสาหินสลักชื่อวัดฮงกากุอิน" width="1566" height="1044" loading="lazy"></figure>
         <div class="rv">
           <p class="m-time"><b>กลางคืน</b></p>
           <h3 class="m-title">ความเงียบของภูเขา</h3>
@@ -1599,6 +1599,7 @@ html,body{overflow-x:clip;}
           <p class="m-mono">ยามเช้า เสียงสวดมนต์ก้องกังวาน</p>
           <p class="m-text">รองเจ้าอาวาสและพระสงฆ์สวดมนต์ในวิหารหลัก นั่งร่วมกับท่าน แล้วให้เสียงแห่งประเพณีพันปีเริ่มต้นวันใหม่ของคุณ</p>
           <p class="m-note">ทุกเช้าเวลา 6:30 น. · ไม่บังคับ · ประมาณ 45 นาทีถึง 1 ชั่วโมง</p>
+          <p class="m-note">ในพิธีสวดมนต์เช้า พระสงฆ์จะสวดมนต์อุทิศส่วนกุศลแด่ผู้ล่วงลับ และอธิษฐานให้ครอบครัวมีความสงบสุข<br>· การเข้าร่วมพิธี: ผู้เข้าพักเข้าร่วมได้ฟรี ไม่บังคับ<br>· การอ่านชื่อผู้ล่วงลับในพิธี (สวดอุทิศส่วนกุศล): กรุณาแจ้งที่เคาน์เตอร์ต้อนรับเมื่อเช็กอิน มีค่าทำบุญ รายละเอียดจะแจ้งให้ทราบที่เคาน์เตอร์</p>
           <button type="button" class="okyo-q" data-a="okyoAsaA" aria-pressed="false"><span class="ln" aria-hidden="true"></span><span class="lb">ฟังเสียงสวดมนต์เช้า</span><small>สวดโดยรองเจ้าอาวาส</small><span class="wv" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button>
           <audio id="okyoAsaA" preload="none" src="audio/asa-otsutome.m4a"></audio>
         </div>
@@ -1775,8 +1776,8 @@ html,body{overflow-x:clip;}
         <details data-mg="faq"><summary>ต้องเป็นชาวพุทธไหม?</summary><p class="a">ไม่จำเป็นเลย ยินดีต้อนรับผู้เข้าพักทุกศาสนา หรือไม่นับถือศาสนาใด การร่วมพิธีสวดมนต์เช้าเป็นไปตามความสมัครใจ</p></details>
         <details data-mg="faq"><summary>อากาศเป็นอย่างไร?</summary><p class="a">โคยะซังอยู่สูงจากระดับน้ำทะเลประมาณ 800 เมตร ช่วงเช้าและเย็นจึงเย็นสบายแม้ในฤดูร้อน ควรเตรียมเสื้อคลุมบางๆ มาด้วย</p></details>
         <details data-mg="faq"><summary>มีเวลาปิดประตูไหม?</summary><p class="a">ไม่มีเวลาปิดประตู ที่พักปิดไฟเวลา 21:00 น. เราจะอธิบายวิธีเข้าออกยามค่ำคืนเมื่อคุณเช็กอิน ภูเขาเงียบมากในเวลากลางคืน กรุณาระมัดระวังเมื่อออกไปข้างนอก</p></details>
-        <details data-mg="faq"><summary>อาหารเป็นโชจินเรียวริไหม? รองรับผู้แพ้อาหารได้ไหม?</summary><p class="a">เราเสิร์ฟโชจินเรียวริ รวมถึงเมนูอย่างโคยะโดฟุ (เต้าหู้อบแห้ง) และโกมะโดฟุ (เต้าหู้งา) ขออภัย เราไม่สามารถจัดอาหารสำหรับผู้แพ้อาหารเป็นรายบุคคลได้</p></details>
-        <details data-mg="faq"><summary>ใครก็ร่วมพิธีสวดมนต์เช้าได้ไหม? ต้องเข้าร่วมหรือไม่?</summary><p class="a">พิธีสวดมนต์เช้าเริ่มเวลา 6:30 น. ที่วิหารหลัก ผู้เข้าพักทุกท่านร่วมได้ ไม่บังคับ ใช้เวลาประมาณ 45 นาทีถึง 1 ชั่วโมง</p></details>
+        <details data-mg="faq"><summary>อาหารเป็นโชจินเรียวริไหม? รองรับผู้แพ้อาหารได้ไหม?</summary><p class="a">เราเสิร์ฟโชจินเรียวริ รวมถึงเมนูอย่างโคยะโดฟุ (เต้าหู้อบแห้ง) และโกมะโดฟุ (เต้าหู้งา) ทางวัดไม่สามารถจัดอาหารสำหรับผู้แพ้อาหารเป็นรายบุคคลได้ หากท่านแพ้อาหาร กรุณาโทรแจ้งก่อนทำการจอง (9:00–17:00 น. เวลาญี่ปุ่น) ทางวัดสามารถจัดการเข้าพักแบบไม่รวมอาหารเย็นได้</p></details>
+        <details data-mg="faq"><summary>ใครก็ร่วมพิธีสวดมนต์เช้าได้ไหม? ต้องเข้าร่วมหรือไม่?</summary><p class="a">พิธีสวดมนต์เช้าเริ่มเวลา 6:30 น. ที่วิหารหลัก ผู้เข้าพักทุกท่านร่วมได้ ไม่บังคับ ใช้เวลาประมาณ 45 นาทีถึง 1 ชั่วโมง หากต้องการให้อ่านชื่อผู้ล่วงลับในพิธี กรุณาแจ้งที่เคาน์เตอร์ต้อนรับเมื่อเช็กอิน (มีค่าทำบุญ)</p></details>
         <details data-mg="faq"><summary>ชาวต่างชาติพักได้ไหม? มีพนักงานพูดภาษาอังกฤษไหม?</summary><p class="a">ได้ ยินดีต้อนรับผู้เข้าพักจากต่างประเทศอย่างอบอุ่น พนักงานสื่อสารภาษาอังกฤษเบื้องต้นได้ (ขออภัย เราไม่สามารถสื่อสารเป็นภาษาไทยได้)</p></details>
       </div>
       <p class="mb-row"><button type="button" class="mb" data-mb="faq" aria-expanded="false">คำถามเพิ่มเติม<span aria-hidden="true">+</span></button></p>

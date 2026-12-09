@@ -125,7 +125,7 @@ h1,h2,h3,.cap,figcaption,.cta-lead,.ig-lead,.phone-label,.name-title{word-break:
 /* ══ HEADER（index-v3 と同じ。このページは最初から和紙の帯） ══ */
 .hd{position:fixed;inset:0 0 auto 0;z-index:900;height:64px;display:flex;align-items:center;justify-content:space-between;
   padding:0 8px 0 var(--gut);color:var(--sumi);
-  background:rgba(243,236,225,.98);
+  background:rgb(243,236,225);
   border-bottom:1px solid var(--line);}
 .hd-logo{display:flex;align-items:center;gap:10px;min-height:48px;}
 .hd-logo img{width:30px;height:30px;}
@@ -642,7 +642,7 @@ html.motion .en-hero-mark{animation:riseL 1.4s var(--ease) .2s both;}
 @keyframes riseL{from{opacity:.01;transform:translateY(10px);filter:blur(4px);}to{opacity:1;transform:none;filter:blur(0);}}
 
 @keyframes enZoom{from{transform:scale(1.08);}to{transform:scale(1);}}
-.hd{background:rgba(243,236,225,.94);}
+.hd{background:rgb(243,236,225);}
 
 /* YOUR STAY */
 .intro .en-h2{font-family:var(--display-en);font-weight:500;font-size:40px;line-height:1.2;color:var(--sumi);margin-bottom:20px;}
@@ -778,7 +778,7 @@ footer p{letter-spacing:.04em;}
 /* ── 章のしおり（スマホ・タブレット）：いま読んでいる章を上部に出し、押すと章の一覧 ── */
 .shiori{position:fixed;left:0;right:0;top:64px;z-index:880;transform:translateY(-120%);opacity:0;transition:transform .45s var(--ease),opacity .3s;pointer-events:none;}
 body.past-hero .shiori{transform:none;opacity:1;pointer-events:auto;}
-.shiori-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 var(--gut);background:rgba(243,236,225,.99);
+.shiori-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 var(--gut);background:rgb(243,236,225);
   border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.1em;color:var(--sumi);text-align:left;}
 .shiori-btn b{font-weight:500;color:var(--gold-d);min-width:1.2em;}
 .shiori-btn span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1545,15 +1545,15 @@ html,body{overflow-x:clip;}
     <h2 class="only-h rv" id="only-h">สามสิ่งที่คุณจะไม่พบที่อื่นบนภูเขาแห่งนี้</h2>
     <ol class="only-list">
       <li class="rv"><a href="#temple">
-        <span class="only-img"><img src="images/photos/teien-mado-3-960.webp" alt="" width="960" height="720" loading="lazy"></span>
+        <span class="only-img"><img src="images/photos/teien-mado-3-960.webp" alt="สวนมอสและหินของชิเงโมริ มิเรย์ มองผ่านหน้าต่าง" width="960" height="720" loading="lazy"></span>
         <span class="only-tx"><b class="only-n" aria-hidden="true">I</b><strong>สวนโดยชิเงโมริ มิเรย์</strong><span>นักออกแบบสวนผู้ยิ่งใหญ่แห่งศตวรรษที่ 20 เป็นผู้จัดสวนมอสและหินของเรา ได้นอนข้างสวน และตื่นขึ้นพร้อมสวนแห่งนี้</span><em>ชมสวน →</em></span>
       </a></li>
       <li class="rv"><a href="#dalai">
-        <span class="only-img"><img src="images/photos/dalailama-kinen.webp" alt="" width="1000" height="1000" loading="lazy" style="object-position:center 35%"></span>
+        <span class="only-img"><img src="images/photos/dalailama-kinen.webp" alt="ภาพถ่ายที่ระลึกการประทับขององค์ดาไลลามะองค์ที่ 14 ที่ฮงงาคุอิน" width="1000" height="1000" loading="lazy" style="object-position:center 35%"></span>
         <span class="only-tx"><b class="only-n" aria-hidden="true">II</b><strong>วัดที่องค์ดาไลลามะเคยประทับ</strong><span>เมื่อวันที่ 10 พฤศจิกายน 1980 องค์ดาไลลามะองค์ที่ 14 เคยประทับค้างคืนที่ฮงงาคุอิน</span><em>อ่านเรื่องราว →</em></span>
       </a></li>
       <li class="rv"><a href="#temple">
-        <span class="only-img"><img src="images/photos/fusuma-kanoha-960.webp" alt="" width="960" height="720" loading="lazy"></span>
+        <span class="only-img"><img src="images/photos/fusuma-kanoha-960.webp" alt="ประตูบานเลื่อนปิดทองโดยศิลปินสำนักคาโน" width="960" height="720" loading="lazy"></span>
         <span class="only-tx"><b class="only-n" aria-hidden="true">III</b><strong>งานศิลปะสมัยเอโดะ</strong><span>ประตูบานเลื่อนที่วาดโดยศิลปินสำนักคาโน และภาพวาดเพดานที่ยังคงสีสันสดใสแม้ผ่านไป 250 ปี — อยู่ภายในวัดที่คุณพัก</span><em>ชมงานศิลปะ →</em></span>
       </a></li>
     </ol>
@@ -1756,11 +1756,11 @@ html,body{overflow-x:clip;}
           <p class="m-time"><b>18:00 น.</b><small>อาหารเย็น</small></p>
           <h3 class="m-title">โชจิน เรียวริ</h3>
           <p class="m-text">อาหารมังสวิรัติแบบพุทธของโคยะซัง ไม่ใช้เนื้อสัตว์และปลา เสิร์ฟบนถาดแบบดั้งเดิม บางค่ำคืน อาหารเย็นจะจัดวางหน้าภาพวาดบนฉากปิดทอง</p>
-          <p class="m-note">อาหารเย็นเสิร์ฟให้ผู้เข้าพักทุกท่านพร้อมกันเวลา 18:00 น. ขออภัย เราไม่สามารถจัดอาหารสำหรับผู้แพ้อาหารเป็นรายบุคคลได้</p>
+          <p class="m-note">อาหารเย็นเสิร์ฟให้ผู้เข้าพักทุกท่านพร้อมกันเวลา 18:00 น. ทางวัดไม่สามารถจัดอาหารสำหรับผู้แพ้อาหารเป็นรายบุคคลได้ หากท่านแพ้อาหาร กรุณาโทรแจ้งก่อนทำการจอง (9:00–17:00 น. เวลาญี่ปุ่น) ทางวัดสามารถจัดการเข้าพักแบบไม่รวมอาหารเย็นได้</p>
         </div>
       </article>
       <article class="moment m-cine">
-        <figure class="rv-img"><img src="images/photos/sando-yoru.webp" srcset="images/photos/sando-yoru-960.webp 960w, images/photos/sando-yoru.webp 1566w" sizes="(max-width: 899px) 100vw, 60vw" alt="ทางเดินปูหินยามค่ำคืนหลังหิมะตก มีไฟส่องตามทาง และเสาหินสลักชื่อวัดฮงกากุอิน" width="1566" height="1044" loading="lazy"></figure>
+        <figure class="rv-img"><img src="images/photos/sando-yoru.webp?v=20261208" srcset="images/photos/sando-yoru-960.webp?v=20261208 960w, images/photos/sando-yoru.webp?v=20261208 1566w" sizes="(max-width: 899px) 100vw, 60vw" alt="ทางเดินปูหินยามค่ำคืนหลังหิมะตก มีไฟส่องตามทาง และเสาหินสลักชื่อวัดฮงกากุอิน" width="1566" height="1044" loading="lazy"></figure>
         <div class="rv">
           <p class="m-time"><b>กลางคืน</b></p>
           <h3 class="m-title">ความเงียบของภูเขา</h3>
@@ -1791,6 +1791,7 @@ html,body{overflow-x:clip;}
           <h3 class="m-title">พิธีสวดมนต์เช้า</h3>
           <p class="m-text">รองเจ้าอาวาสและพระสงฆ์สวดมนต์ในวิหารหลัก นั่งร่วมกับท่าน แล้วให้เสียงแห่งประเพณีพันปีเริ่มต้นวันใหม่ของคุณ</p>
           <p class="m-note">ทุกเช้าเวลา 6:30 น. · ไม่บังคับ · ประมาณ 45 นาทีถึง 1 ชั่วโมง</p>
+          <p class="m-note">ในพิธีสวดมนต์เช้า พระสงฆ์จะสวดมนต์อุทิศส่วนกุศลแด่ผู้ล่วงลับ และอธิษฐานให้ครอบครัวมีความสงบสุข<br>· การเข้าร่วมพิธี: ผู้เข้าพักเข้าร่วมได้ฟรี ไม่บังคับ<br>· การอ่านชื่อผู้ล่วงลับในพิธี (สวดอุทิศส่วนกุศล): กรุณาแจ้งที่เคาน์เตอร์ต้อนรับเมื่อเช็กอิน มีค่าทำบุญ รายละเอียดจะแจ้งให้ทราบที่เคาน์เตอร์</p>
           <button type="button" class="okyo-q" data-a="okyoAsaA" aria-pressed="false"><span class="ln" aria-hidden="true"></span><span class="lb">ฟังเสียงสวดมนต์เช้า</span><small>สวดโดยรองเจ้าอาวาส</small><span class="wv" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button>
           <audio id="okyoAsaA" preload="none" src="audio/asa-otsutome.m4a"></audio>
         </div>
@@ -1824,6 +1825,7 @@ html,body{overflow-x:clip;}
     <a href="tel:+81736562711" class="cta-tel"><small>โทร</small>+81-736-56-2711</a>
     <p class="cta-hours">9:00–17:00 น. (เวลาญี่ปุ่น)</p>
     <p class="book-note">การจองผ่านเว็บไซต์ทางการของเราได้ราคาดีที่สุด</p>
+    <p class="book-note">ชำระเงินด้วยเงินสดหรือบัตรเครดิต ค่ายกเลิกการจองดูได้ที่<a class="ink" href="https://tabichat.com/engine/hotels/hongakuin" target="_blank" rel="noopener">หน้าจองห้องพัก</a></p>
   </div>
   <div class="th-help">
     <b>วิธีจอง (หน้าจองเป็นภาษาอังกฤษ)</b>
