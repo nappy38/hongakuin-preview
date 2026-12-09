@@ -1087,7 +1087,7 @@ html.sky-on .ph-yoru>.phase-in{position:relative;z-index:1;}
 @media(min-width:900px){html.sky-on .sky{margin:-40px -56px -100vh;margin-bottom:-100lvh;}}
 /* 星の下で：写真の夜空に、流れ星を二つ */
 .m-sky>figure{position:relative;overflow:hidden;}
-.ryusei{position:absolute;z-index:2;width:clamp(150px,42%,280px);height:2.5px;border-radius:2px;background:linear-gradient(90deg,rgba(255,250,235,0),rgba(255,250,235,.95));opacity:0;pointer-events:none;transform-origin:100% 50%;filter:drop-shadow(0 0 3px rgba(255,250,235,.8));}
+.ryusei{position:absolute;z-index:2;width:clamp(150px,42%,280px);height:2.5px;border-radius:2px;background:linear-gradient(90deg,rgba(255,250,235,0),rgba(255,250,235,.95));opacity:0;pointer-events:none;transform-origin:100% 50%;will-change:transform,opacity;filter:drop-shadow(0 0 3px rgba(255,250,235,.8));}
 .ryusei.r1{top:12%;left:52%;}
 .ryusei.r2{top:26%;left:30%;width:clamp(110px,30%,200px);}
 @keyframes ryusei{0%{opacity:0;transform:rotate(150deg) translateX(-40%);}12%{opacity:1;}70%{opacity:.9;}100%{opacity:0;transform:rotate(150deg) translateX(180%);}}
@@ -1895,7 +1895,11 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
   var a = document.querySelector('.m-sky'), fig = a && a.querySelector('figure'); if (!fig) return;
   function chk() {
     var r = fig.getBoundingClientRect(), vh = window.innerHeight;
-    if (r.top < vh * .55 && r.bottom > vh * .3) { a.classList.add('fall'); removeEventListener('scroll', chk); }
+    if (r.top < vh * .55 && r.bottom > vh * .3) {
+      /* iPhoneのSafariは、切り抜き（clip-path）の中の動きを描き直さないことがあるため、表示し終えたら切り抜きを外す */
+      setTimeout(function () { fig.style.clipPath = 'none'; fig.style.webkitClipPath = 'none'; }, 1400);
+      a.classList.add('fall'); removeEventListener('scroll', chk);
+    }
   }
   addEventListener('scroll', chk, { passive: true }); chk();
   var iv = setInterval(function () { if (a.classList.contains('fall')) clearInterval(iv); else chk(); }, 400);
