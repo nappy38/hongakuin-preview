@@ -1858,15 +1858,15 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
     }
     ctx.globalAlpha = 1;
     /* 満天になったとき、一度だけ流れ星 */
-    if (!shotDone && p > .97) { shotDone = true; shot = { t0: now, x: rnd(.55, .85) * W, y: rnd(.08, .22) * H }; }
+    if (!shotDone && goal && goal.getBoundingClientRect().top < window.innerHeight * .9) { shotDone = true; shot = { t0: now + 500, x: rnd(.6, .9) * W, y: rnd(.06, .18) * H }; }
     if (shot) {
-      var k = (now - shot.t0) / 1100;
-      if (k >= 1) shot = null; else {
-        var len = Math.min(W, H) * .32, hx = shot.x - k * len * 1.4, hy = shot.y + k * len * .55;
+      var k = (now - shot.t0) / 1500;
+      if (k >= 1) shot = null; else if (k > 0) {
+        var len = Math.min(W, H) * .45, hx = shot.x - k * len * 1.4, hy = shot.y + k * len * .55;
         var lg = ctx.createLinearGradient(hx, hy, hx + len * .5, hy - len * .2);
         var fa = Math.sin(k * Math.PI);
-        lg.addColorStop(0, 'rgba(243,236,225,' + (.85 * fa) + ')'); lg.addColorStop(1, 'rgba(243,236,225,0)');
-        ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + len * .5, hy - len * .2); ctx.stroke();
+        lg.addColorStop(0, 'rgba(255,250,235,' + fa + ')'); lg.addColorStop(1, 'rgba(243,236,225,0)');
+        ctx.strokeStyle = lg; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + len * .5, hy - len * .2); ctx.stroke();
       }
     }
   }
