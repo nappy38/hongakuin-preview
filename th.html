@@ -1445,6 +1445,15 @@ html,body{overflow-x:clip;}
   .night .moment.m-sky>div.rv{grid-column:8/span 4;grid-row:2;align-self:center;text-align:left;padding:0;margin:0;max-width:none;}
   .night .moment.m-sky .m-time{justify-content:flex-start;}
 }
+
+/* ══ Kōyasan now：ヒーローの下に一行だけ、静かに ══ */
+.en-now{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:7px;color:rgba(255,255,255,.9);text-shadow:0 0 12px rgba(0,0,0,.6);}
+.en-now[hidden],.en-now-w[hidden]{display:none;}
+.en-now-k{font-family:var(--latin);font-size:11px;letter-spacing:.32em;text-transform:uppercase;opacity:.8;padding-left:.32em;}
+.en-now-v{display:flex;align-items:baseline;gap:12px;font-family:var(--latin);font-size:15px;letter-spacing:.12em;font-variant-numeric:tabular-nums lining-nums;}
+.en-now-w{padding-left:12px;border-left:1px solid rgba(255,255,255,.4);}
+html.motion .en-now{opacity:0;animation:riseL 1.6s var(--ease) 1.4s forwards;}
+@media(min-width:900px){.en-now{margin-top:38px;}.en-now-v{font-size:16px;}}
 </style>
 </head>
 <body>
@@ -1517,6 +1526,7 @@ html,body{overflow-x:clip;}
     <h1 class="en-name notranslate" translate="no">วัดฮงงาคุอิน โคยะซัง</h1>
     <p class="en-sub">ที่พักในวัดตั้งแต่ปี 1190 · ภูเขาโคยะ</p>
     <p class="en-hook">ค้างคืนในวัดที่ยังมีชีวิตชีวา</p>
+    <p class="en-now" id="enNow" hidden><span class="en-now-k">โคยะซังตอนนี้</span><span class="en-now-v"><time id="enNowT"></time><span class="en-now-w" id="enNowW" hidden></span></span></p>
   </div>
   <div class="en-meta" aria-hidden="true"><span id="enCount">I / V</span></div>
   <div class="en-prog" aria-hidden="true"><i id="enProg"></i></div>
@@ -1954,6 +1964,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
     var h = q ? +q[1] % 24 : now.getHours(), mi = q ? (+q[2] || 0) : now.getMinutes(), tm = h * 60 + mi;
     var ap = h < 12 ? 'am' : 'pm', h12 = h % 12 || 12;
     t.textContent = h12 + ':' + (mi < 10 ? '0' : '') + mi + ' ' + ap;
+    var nt = document.getElementById('enNowT'); if (nt) { nt.textContent = (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi + ' น.'; nt.setAttribute('datetime', (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi); document.getElementById('enNow').hidden = false; }
     var d = (390 - tm + 1440) % 1440, dh = Math.floor(d / 60), dm = d % 60;
     var msg = (tm >= 390 && tm < 450) ? 'พิธีสวดมนต์เช้ากำลังดำเนินอยู่ที่วิหารหลัก'
       : 'พิธีสวดมนต์เช้าครั้งถัดไปจะเริ่มในอีก ' + (dh ? dh + ' ชั่วโมง ' : '') + dm + ' นาที';
@@ -1967,6 +1978,15 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
     }
   }
   tick(); setInterval(tick, 20000);
+  /* Weather on the mountain (via weather.php). If it fails, show nothing. */
+  if (window.fetch && location.protocol !== 'file:') {
+    fetch('weather.php', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || typeof j.t !== 'number') return;
+      var W = { '晴': 'แจ่มใส', '曇': 'มีเมฆ', '雨': 'ฝนตก', '雪': 'หิมะตก' }, el = document.getElementById('enNowW'); if (!el) return;
+      el.textContent = (j.t < 0 ? '\u2212' + (-j.t) : j.t) + '\u00b0C  ' + (W[j.w] || '');
+      el.hidden = false;
+    }).catch(function () {});
+  }
 })();
 </script>
 <script>
