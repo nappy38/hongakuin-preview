@@ -86,6 +86,10 @@
 /* ヘッダー：文字を大きくした分、中くらいの画面でも折れないように */
 .hd-logo small,.hd-logo b,.hd-book,.hd-lang,.hd-actions a{white-space:nowrap;}
 @media(min-width:900px) and (max-width:1279px){.hd-logo small{display:none;}.hd-nav{margin-right:12px;}.hd-nav a{padding:12px 6px;}}
+
+/* 年表から記事へのリンク */
+.nen-more{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding-bottom:3px;font-size:15px;letter-spacing:.12em;color:var(--gold-d);border-bottom:1px solid rgba(145,124,80,.5);transition:color .3s,border-color .3s;}
+.nen-more:hover{color:var(--sumi);border-color:var(--sumi);}
 </style>
 </head>
 
@@ -234,7 +238,7 @@
         <li class="rv"><span class="nen-y">約250年前</span><div><h3><span class="bx">本堂の<wbr>天井絵</span></h3><p><span class="bx">一枚<wbr>一枚に<wbr>趣向を<wbr>凝らした<wbr>極彩色の<wbr>天井絵。<wbr>建立から<wbr>250年を<wbr>経た<wbr>今も、<wbr>豊かな<wbr>彩色を<wbr>留めています。</span></p><figure class="nen-fig"><img src="images/photos/tenjoue-hana-sq.webp" alt="本堂の格天井。一枚ごとに違う草花を円の中に描いた、金箔散らしの天井絵" width="1000" height="1000" loading="lazy"><figcaption><span class="bx">一枚<wbr>ごとに<wbr>違う草花が<wbr>描かれた<wbr>格天井</span></figcaption></figure></div></li>
         <li class="rv"><span class="nen-y">昭和</span><div><h3><span class="bx">重森三玲の<wbr>石庭</span></h3><p><span class="bx">昭和の<wbr>作庭家・重森三玲が、<wbr>苔の<wbr>石庭を<wbr>手がけました。</span></p></div></li>
         <li class="rv"><span class="nen-y">1980年<small>昭和55年11月10日</small></span><div><h3><span class="bx">ダライ・ラマ14世法王ご宿泊</span></h3><p><span class="bx">チベット仏教の<wbr>最高指導者、<wbr>ダライ・ラマ14世法王が<wbr>当院に<wbr>ご宿泊されました。</span></p><figure class="nen-fig"><img src="images/photos/dalailama-kinen.webp" alt="院内に飾られた、ダライ・ラマ十四世猊下 本覚院御泊記念の写真（昭和55年11月10日）" width="1000" height="1000" loading="lazy"><figcaption><span class="bx">院内に<wbr>飾られている<wbr>御泊記念の<wbr>写真</span></figcaption></figure></div></li>
-        <li class="rv"><span class="nen-y">2026年<small>令和8年10月13日</small></span><div><h3><span class="bx">明神さまを<wbr>お迎え</span></h3><p><span class="bx">高野山の<wbr>守り神、<wbr>明神さまを<wbr>当院に<wbr>お迎えしました。<wbr>当院の<wbr>僧が<wbr>「竪義者」の<wbr>お役目を<wbr>務めます。</span></p></div></li>
+        <li class="rv"><span class="nen-y">2026年<small>令和8年10月13日</small></span><div><h3><span class="bx">明神さまを<wbr>お迎え</span></h3><p><span class="bx">高野山の<wbr>守り神、<wbr>明神さまを<wbr>当院に<wbr>お迎えしました。<wbr>当院の<wbr>僧が<wbr>「竪義者」の<wbr>お役目を<wbr>務めます。</span></p><a class="nen-more" href="news/20261031.html">明神奉送迎について、くわしく<span aria-hidden="true">→</span></a></div></li>
         <li class="rv"><span class="nen-y">いま</span><div><h3><span class="bx">祈りと<wbr>宿坊の<wbr>寺と<wbr>して</span></h3><p><span class="bx">毎朝の<wbr>勤行と<wbr>ご供養を<wbr>続けながら、<wbr>宿坊と<wbr>して<wbr>国内外の<wbr>方々を<wbr>お迎えしています。</span></p></div></li>
       </ol>
     </div>
