@@ -1264,10 +1264,10 @@ html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards;
 </a>
 <script>(function(){var e=document.querySelector('.hoshi-bn');if(!e)return;if(new Date()>=new Date(e.dataset.until+'T00:00:00+09:00'))e.remove();})();</script>
 
-<!-- 入口のお知らせ（最新5件。中身は新着情報の読み込み時に入る） -->
+<!-- 入口のお知らせ（最新4件。中身は新着情報の読み込み時に入る） -->
 <section class="tnews" aria-label="お知らせ">
   <div class="tnews-h"><span class="tnews-k">お知らせ</span><a href="#news" class="tnews-all">お知らせ一覧<span aria-hidden="true"> →</span></a></div>
-  <ul class="tnews-l" id="tnewsList"><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li></ul>
+  <ul class="tnews-l" id="tnewsList"><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li></ul>
 </section>
 
 <nav class="sidx" aria-label="このページの目次">
@@ -1859,11 +1859,11 @@ function toggleArchive() {
     // お知らせバーに最新タイトル
     const noticeText = document.getElementById('notice-text');
     if (noticeText) noticeText.textContent = items[0].title;
-    // 入口のお知らせ：最新5件（いちばん新しい1件に NEW。ただし7日以内のときだけ）。押すと新着情報のその記事を開く
+    // 入口のお知らせ：最新4件（いちばん新しい1件に NEW。ただし7日以内のときだけ）。押すと新着情報のその記事を開く
     const tl = document.getElementById('tnewsList');
     if (tl) {
       tl.innerHTML = '';
-      items.slice(0, 5).forEach(function (it, i) {
+      items.slice(0, 4).forEach(function (it, i) {
         const li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('time'), sp = document.createElement('span');
         a.href = '#news'; t.textContent = fmtDate(it.publishedAt); sp.textContent = it.title;
         if (i === 0 && Date.now() - new Date(it.publishedAt).getTime() < 7 * 864e5) { const nw = document.createElement('em'); nw.className = 'tnews-new'; nw.textContent = 'NEW'; t.appendChild(nw); }
