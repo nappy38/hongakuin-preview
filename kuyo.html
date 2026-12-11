@@ -562,8 +562,8 @@ html.motion .mado::before{animation:tomyo 5.5s ease-in-out infinite;}
 /* ── 章のしおり（スマホ・タブレット）：いま読んでいる章を上部に出し、押すと章の一覧 ── */
 .shiori{position:fixed;left:0;right:0;top:64px;z-index:880;transform:translateY(-120%);opacity:0;transition:transform .45s var(--ease),opacity .3s;pointer-events:none;}
 body.past-hero .shiori{transform:none;opacity:1;pointer-events:auto;}
-.shiori-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 var(--gut);background:rgb(243,236,225);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.1em;color:var(--sumi);text-align:left;}
+.shiori-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 var(--gut);background:rgba(243,236,225,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.1em;color:var(--sumi);text-align:left;}
 .shiori-btn b{font-weight:500;color:var(--gold-d);min-width:1.2em;}
 .shiori-btn span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .shiori-btn small{font-size:13px;letter-spacing:.08em;color:var(--text-2);}
