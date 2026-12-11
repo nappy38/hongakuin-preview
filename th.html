@@ -1454,6 +1454,27 @@ html,body{overflow-x:clip;}
 .en-now-w{padding-left:12px;border-left:1px solid rgba(255,255,255,.4);}
 html.motion .en-now{opacity:0;animation:riseL 1.6s var(--ease) 1.4s forwards;}
 @media(min-width:900px){.en-now{margin-top:38px;}.en-now-v{font-size:16px;}}
+
+/* ══ パソコン：日本語トップと同じ「左に和紙・右に写真」の二分割 ══ */
+.en-crest-k,.ev-main .sho-k{display:none;}
+@media(min-width:900px){
+  .en-hero{--pw:clamp(400px,34vw,520px);display:block !important;padding:0 !important;background:var(--washi);background-image:var(--fiber),var(--paper);}
+  .en-slides,.en-tint{left:var(--pw) !important;}
+  .en-hero-mark{position:absolute !important;left:0;top:0;bottom:0;width:var(--pw);max-width:none !important;display:flex !important;flex-direction:column;justify-content:center;align-items:center;padding:40px 36px;color:var(--sumi) !important;}
+  .en-crest-w,.ev-main .sho-w{display:none !important;}
+  .en-crest-k{display:block !important;width:58px !important;height:58px !important;margin:0 0 30px !important;filter:none !important;opacity:.92;}
+  .ev-main .sho-k{display:block !important;height:clamp(200px,28vh,260px);filter:none !important;}
+  .en-vname,.en-name,.en-sub,.en-hook,.en-now{color:var(--sumi) !important;text-shadow:none !important;}
+  .ev-sub{color:var(--text-2);}
+  .en-name{font-size:17px !important;}
+  .en-sub{color:var(--text-2) !important;font-size:16px !important;}
+  .en-hook{font-size:24px !important;line-height:1.45;max-width:15em;margin-top:24px !important;}
+  .en-now{margin-top:34px;}
+  .en-now-k{color:var(--gold-d);opacity:1;}
+  .en-now-w{border-left-color:rgba(0,0,0,.22);}
+  .en-meta{left:calc(var(--pw) + 40px) !important;}
+  .en-prog{left:var(--pw) !important;right:0;width:auto !important;}
+}
 </style>
 </head>
 <body>
@@ -1521,8 +1542,8 @@ html.motion .en-now{opacity:0;animation:riseL 1.6s var(--ease) 1.4s forwards;}
     <div class="en-slide slide" data-cap="ประตูวัดยามค่ำคืน"><img loading="lazy" src="images/photos/sanmon-yoru.webp" alt="ประตูวัดยามค่ำคืน" width="1600" height="1067"></div>
   </div>
   <div class="en-hero-mark">
-    <img class="en-crest" src="images/mon-white.png" alt="" width="64" height="64">
-    <p class="en-vname notranslate" translate="no" lang="ja" aria-hidden="true"><span class="ev-main"><img class="sho" src="images/hongakuin-sho-white.webp" alt="" width="282" height="799"></span><span class="ev-sub">高野山 別格本山</span></p>
+    <img class="en-crest en-crest-w" src="images/mon-white.png" alt="" width="64" height="64"><img class="en-crest en-crest-k" src="images/mon-sumi.png" alt="" width="64" height="64">
+    <p class="en-vname notranslate" translate="no" lang="ja" aria-hidden="true"><span class="ev-main"><img class="sho sho-w" src="images/hongakuin-sho-white.webp" alt="" width="282" height="799"><img class="sho sho-k" src="images/hongakuin-sho-ink.webp" alt="" width="282" height="799" loading="lazy"></span><span class="ev-sub">高野山 別格本山</span></p>
     <h1 class="en-name notranslate" translate="no">วัดฮงงาคุอิน โคยะซัง</h1>
     <p class="en-sub">ที่พักในวัดตั้งแต่ปี 1190 · ภูเขาโคยะ</p>
     <p class="en-hook">ค้างคืนในวัดที่ยังมีชีวิตชีวา</p>
