@@ -1266,7 +1266,7 @@ html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards;
 
 <!-- 入口のお知らせ（最新3件。中身は新着情報の読み込み時に入る） -->
 <section class="tnews" aria-label="お知らせ">
-  <div class="tnews-h"><span class="tnews-k">お知らせ</span><a href="news/" class="tnews-all">お知らせ一覧<span aria-hidden="true"> →</span></a></div>
+  <div class="tnews-h"><span class="tnews-k">お知らせ</span><a href="#news" class="tnews-all">お知らせ一覧<span aria-hidden="true"> →</span></a></div>
   <ul class="tnews-l" id="tnewsList"><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li><li><a href="#news"><time>&nbsp;</time><span>&nbsp;</span></a></li></ul>
 </section>
 
@@ -1498,7 +1498,6 @@ html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards;
       </div>
       <div class="news-archive" id="newsArchive"></div>
       <button class="news-more-btn" id="newsMoreBtn" onclick="toggleArchive()">もっと見る ＋</button>
-      <p class="news-all-link"><a href="news/">新着情報の一覧（すべての記事）<span aria-hidden="true"> →</span></a></p>
     </div>
   </div>
 </section>
@@ -1565,7 +1564,7 @@ html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards;
   <p><span class="bx">高野山 別格本山 本覚院</span></p>
   <p class="f-en">KOYASAN BEKKAKUHONZAN HONGAKUIN</p>
   <p><span class="bx">〒648-0211 和歌山県伊都郡高野町高野山618<br>Tel: <a href="tel:0736562711">0736-56-2711</a></span></p>
-  <p class="f-pv"><span class="bx"><a href="privacy.html">個人情報の<wbr>取り扱い</a></span></p>
+  <p class="f-pv"><span class="bx"><a href="news/">新着情報の<wbr>一覧</a>　<a href="privacy.html">個人情報の<wbr>取り扱い</a></span></p>
   <p class="copy">© 2026 Hongakuin All Rights Reserved.</p>
 </footer>
 
@@ -1866,9 +1865,8 @@ function toggleArchive() {
       tl.innerHTML = '';
       items.slice(0, 3).forEach(function (it, i) {
         const li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('time'), sp = document.createElement('span');
-        a.href = NEWS_PAGES[it.title] ? 'news/' + NEWS_PAGES[it.title] + '.html' : '#news'; t.textContent = fmtDate(it.publishedAt); sp.textContent = it.title;
+        a.href = '#news'; t.textContent = fmtDate(it.publishedAt); sp.textContent = it.title;
         a.appendChild(t); a.appendChild(sp); li.appendChild(a); tl.appendChild(li);
-        if (NEWS_PAGES[it.title]) return; // 記事ページがあればそこへ
         a.addEventListener('click', function () {
           setTimeout(function () { const c = document.querySelectorAll('.news-cards .news-card')[i]; if (!c) return; const h = c.querySelector('.news-card-header'); if (h && h.getAttribute('aria-expanded') !== 'true') toggleCard(h); }, 50);
         });
