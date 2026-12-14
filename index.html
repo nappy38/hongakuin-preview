@@ -1098,9 +1098,9 @@ html.motion .hero-name{animation:sumiIn 2s var(--ease) .35s both}
   .hero-now-v time{font-family:var(--latin);font-size:17px;letter-spacing:.14em;font-variant-numeric:tabular-nums lining-nums}
   .hero-now-w{font-size:14px;letter-spacing:.14em;padding-left:12px;border-left:1px solid currentColor;border-color:rgba(255,255,255,.4)}
   @media (min-width:900px){
-    .hero-now-w{border-color:rgba(0,0,0,.25)}
+    .hero-now-w,.hero-now-v b{border-color:rgba(0,0,0,.25)}
   }
-  .hero-now-v b::after{content:"";display:inline-block;width:18px;height:1px;background:currentColor;opacity:.5;vertical-align:middle;margin-left:10px}
+  .hero-now-v b{padding-right:calc(12px - .2em);border-right:1px solid rgba(255,255,255,.4)}.hero-now-v time{margin-right:-.14em}.hero-now-w{margin-right:-.14em}
   html.motion .hero-now{opacity:.01;animation:riseL 1.4s var(--ease) .8s forwards}
   @media (min-width:900px){
     .hero-now{margin-top:34px;text-shadow:none;color:var(--sumi)}
